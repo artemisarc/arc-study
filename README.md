@@ -1,6 +1,13 @@
-# ARC Study 1.2.6 — Atlas & Combat Overhaul (patch)
+# ARC Study 1.2.7 — Atlas & Combat Overhaul (Release)
 
 ARC Study is a mobile-first study PWA with a four-region RPG Campaign, the Atlas world map, region guides, Guardian battles, The Crucible, Wayfarer's Market, Codex, inventory, avatar customization, challenges, random encounters, two local Campaign save slots, and a hidden Developer Workbench.
+
+## What's new in 1.2.7 (Release)
+
+- Fixed the pale "white border" frame around the Campaign on phones: the full-screen layer behind the Campaign shell (`#view` in campaign mode) still carried a light #edf0f5 background from an earlier override, visible wherever the shell's padding showed. It is now the same deep navy as the shell. The iOS status-bar tint (theme-color) also switches to the Campaign navy while Campaign is open and restores the study theme colour on exit.
+- The Atlas map subtitle is light again (it rendered dark plum inside its chip on device).
+- Release build: version labels no longer say DEV BUILD. Rolls up 1.2.1–1.2.6 (version metadata, event persistence, Guardian dialogue, guide voices, workbench testing, Echo rematches, dark sweep).
+- Service-worker cache incremented to `arc-study-rpg-v21`.
 
 ## What's new in 1.2.6
 
