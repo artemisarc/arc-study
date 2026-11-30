@@ -1,29 +1,27 @@
-# ARC Study 1.2.8 — Campaign Polish (Release)
+# ARC Study 1.3.0 — Development Pass 02: Atlas Redesign
 
-ARC Study is a mobile-first study PWA with a four-region RPG Campaign, the Atlas world map, region guides, Guardian battles, The Crucible, Wayfarer's Market, Codex, inventory, avatar customization, challenges, random encounters, and two local Campaign save slots.
+This development build is based on the Artemis-verified ARC Study 1.2.8 release and includes the verified Pass 01 combat foundations. It is a development candidate, not a release candidate.
 
-## What's new in 1.2.8
+## Pass 02 changes
 
-- Removed the hidden Developer Workbench and its entry points from the player-facing Campaign.
-- Removed the ARC mark and "Season One" label from the Campaign hub header; the Atlas identity remains.
-- Added Artemis to the Credits as an implementation and playtesting collaborator.
-- Reworked guide dialogue so curiosity, determination, and suspicion lead to distinct character-specific responses. The suspicion approach retains the one-time persuasion reward challenge.
-- Refreshed small Campaign interface details and removed an outdated Home-page release notice.
-- Updated release labels and Patch Notes to 1.2.8.
-- Incremented the service-worker cache to `arc-study-rpg-v22`.
+- Reworked the Atlas landing screen into a responsive, touch-first world map that fits mobile screens without forcing horizontal map scrolling.
+- Rebuilt region landmarks as readable, tappable location cards with distinct open, sealed, and restored states.
+- Improved map hierarchy, terrain layers, route presentation, map legend, compass, player marker, and Wayfarer's Rest hub presentation.
+- Refined the Atlas progress display and current-waypoint panel.
+- Preserved navigation to the Wayfarer's Market, Crucible, inventory, Codex, save slots, and all four existing regions.
+- Added stronger environmental silhouettes to the four existing location banners: crystalline Prismreach, living Verdant Engine, coastal Solstice Harbor, and architectural Scriptoria.
+- Improved mobile sizing, focus states, touch feedback, and reduced-motion behavior.
+- Incremented the service-worker cache to `arc-study-rpg-v24`.
 
-## Cumulative 1.2.x line
+## Compatibility and validation
 
-This release includes the cumulative 1.2.1–1.2.7 changes: corrected release metadata and event persistence; unique Guardian dialogue and live battle reactions; synthesized guide voices; Developer Workbench dialogue/battle testing (now removed in 1.2.8); Echo Guardian rematches; Campaign readability improvements; and the phone-frame/status-bar fix.
+- No save schema changes. Existing save slots and progression data remain on the existing storage keys.
+- Campaign progression, unlock rules, region IDs, rewards, battle logic, and navigation targets are unchanged.
+- JavaScript syntax, HTML parsing, and CSS parsing checked after the redesign.
+- Browser-level visual and interaction verification remains to be completed; Artemis verification is pending.
 
-## Install / update
+## Verification status
 
-Deploy all files in this folder to the same hosting location as the previous ARC Study build. Keep the URL unchanged to preserve the Home Screen installation and browser storage. The service worker will fetch the updated build using its new cache key.
-
-## Save compatibility
-
-Campaign saves continue using the existing schema and are not intentionally migrated or reset by this patch. The new guide approach preference is stored as an optional `guideApproaches` field; older saves receive it only after a dialogue choice is made.
-
-## Validation
-
-Static HTML/JavaScript/CSS and ZIP integrity checks are performed for this build. Artemis must complete the phone-sized playtest before 1.2.8 is marked Verified.
+- Pass 01 — Combat Foundations: implemented and Artemis-verified (per user report).
+- Pass 02 — Atlas Redesign: implemented; Artemis verification pending.
+- ARC Study 1.2.8 remains the latest verified release baseline until the 1.3.0 development work is independently verified and released.
