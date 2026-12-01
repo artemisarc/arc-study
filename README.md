@@ -1,8 +1,22 @@
-# ARC Study 1.3.0 — Development Pass 04: RPG Ecosystem Expansion
+# ARC Study 1.3.0 — Development Pass 04C: Atlas Navigation Redesign
 
-This development build is based on the user- and Artemis-verified Phase 03D RPG refinement build. It is a development candidate, not a release candidate.
+This development build continues from the Phase 04B readability-fix build. It is a development candidate, not a release candidate.
 
-## Pass 04 changes
+## Phase 04C changes
+
+### Two-page Atlas
+- Replaced the crowded eight-region illustrated map with two focused destination pages.
+- Known Realms contains the four original/core regions: Prismreach, Verdant Engine, Solstice Harbor, and Scriptoria.
+- Outer Realms contains the four expansion regions: Number Rush, Typing Speed, Cosmic Atlas, and Bodyworks.
+- Each page displays exactly four larger destination cards in a responsive 2×2 grid.
+- Cards use translucent, dark-tinted surfaces with restrained region-color accents and readable text.
+- The first page shows only the down navigation arrow; the second page shows only the up arrow. A two-step page indicator reinforces the current position.
+- The selected page is retained while navigating into a region and returning to the Atlas during the same Campaign session.
+- Region unlock logic, cleared status, destination actions, objective panel, Market, and Crucible access are preserved.
+
+## Existing Phase 04 systems retained
+
+
 
 ### Combat items and consumables
 - Added stackable Focus Tonics, Ward Charms, and Power Draughts.
@@ -41,4 +55,5 @@ This development build is based on the user- and Artemis-verified Phase 03D RPG 
 ## Verification status
 - Phases 01 and 02: user- and Artemis-verified.
 - Phase 03A–03D: verified by the user and Artemis (per user report).
-- Phase 04: implemented in this pass; Artemis verification pending.
+- Phase 04 ecosystem systems: implementation carried forward from the prior build; user/Artemis verification remains pending.
+- Phase 04C Atlas redesign: implemented; visual device playtest and user/Artemis verification remain pending.
