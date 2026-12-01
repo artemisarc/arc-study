@@ -1,40 +1,44 @@
-# ARC Study 1.3.0 — Development Pass 03B: Eight-Region Story Integration
+# ARC Study 1.3.0 — Development Pass 04: RPG Ecosystem Expansion
 
-This development build is based on the user- and Artemis-verified ARC Study 1.3.0 Dev Pass 02 Atlas Redesign, with the verified Pass 01 combat foundations included. It is a development candidate, not a release candidate.
+This development build is based on the user- and Artemis-verified Phase 03D RPG refinement build. It is a development candidate, not a release candidate.
 
-## Pass 03 changes
+## Pass 04 changes
 
-### Pass 03B — Campaign narrative integration
+### Combat items and consumables
+- Added stackable Focus Tonics, Ward Charms, and Power Draughts.
+- Focus Tonic restores up to 30 Focus during a battle.
+- Ward Charm prepares a guard that halves the next incoming counterattack.
+- Power Draught increases the next correct strike's damage by 35%.
+- Consumables appear in the battle quick-use area, are consumed on use, and use the shared turn cooldown registry with individual two-turn cooldowns.
+- Prevented wasteful use when an effect is already capped or active.
+- First-time Guardian victories now award a rotating supply item alongside existing XP, Ember, and region-sigil rewards.
+- Added the Well Prepared Journal challenge: use all three consumable types to earn 25 XP and 2 Embers.
 
-- Rewrote the main Campaign narrative as one continuous eight-region journey.
-- Established the Quiet as the unifying threat: a force that isolates regions by severing the relationships between them.
-- Rewrote all eight guide introductions, five-part guide conversations, curiosity/direct/suspicion responses, persuasion prompts, and post-restoration repeat dialogue.
-- Rewrote all eight Guardian introductions, taunts, answer reactions, damage reactions, and defeat lines to support the same story arc.
-- Rebuilt the sequential story-event notifications so each restored region leads naturally to the next: Prismreach → Verdant Engine → Solstice Harbor → Scriptoria → Number Rush → Typing Speed → Cosmic Atlas → Bodyworks.
-- Updated the Campaign objective, chance-encounter clues, Codex entries, and final post-game objective to reinforce the same narrative.
-- Kept the Crucible as an optional side activity, not a required chapter.
+### Market and inventory
+- Added consumables to Wayfarer's Market rotating stock, with XP or Ember pricing.
+- Expanded the daily stock to five items.
+- Added a catalog-version migration so existing saves refresh their shop stock once and can see the new consumables immediately.
+- Added a Field Supplies inventory section with item descriptions and stack counts.
+- Preserved weapon and cosmetic purchase/equip behavior.
 
-- Added four complete Atlas destinations: Number Rush (Math), Typing Speed (English), Cosmic Atlas (Earth Science), and Bodyworks (Health).
-- Added a distinct guide character, guide dialogue, trust/persuasion responses, first-arrival event, and Guardian for each new destination.
-- Added three learning lessons, three flashcards, and ten quiz questions for each new destination, using ARC Study's existing lesson, flashcard, and multiple-choice quiz systems rather than introducing new minigame mechanics.
-- Added unique location banner art, guide portraits, Guardian artwork, region sigils, and avatar accessories.
-- Integrated the new regions into sequential Atlas unlocks, XP/Ember rewards, region restoration, save-slot progress, and Campaign objectives.
-- Added four new Guardian minion brands, random road encounters, Crucible faction trials, and the expanded eight-faction reward challenge.
-- Reworked Crucible text contrast, typography, spacing, answer controls, timer presentation, and mobile sizing for comfortable readability.
-- Preserved the existing save schema and storage keys; existing four-region progress carries forward and the new destinations continue the progression chain.
-- Incremented the offline service-worker cache to `arc-study-rpg-v26`.
+### Weapons and armory
+- Improved weapon stat hierarchy in the Armory: attack, Focus modifier, ability, Focus cost, and cooldown are easier to scan.
+- Refined weapon card interaction feedback and Market item layout.
+- Preserved existing weapon abilities, balance values, weapon ownership, and equipped-weapon save fields.
 
-## Compatibility and validation
+## Save compatibility
+- Existing save schema version 6 and storage keys are preserved.
+- Added optional `consumables`, `consumableUses`, and `shopCatalogVersion` fields with safe defaults for older saves.
+- Existing inventory, weapons, region progression, rewards, and save slots remain compatible.
 
-- Existing save schema remains version 6; no storage keys or region IDs were changed. Story event IDs and guide relationship keys remain stable, so existing saves keep their progress.
-
-- No save schema changes. Existing save slots and progression data remain on the existing storage keys.
-- Existing region IDs, unlock progress, rewards, combat foundations, and Atlas navigation are preserved.
-- JavaScript syntax, HTML parsing, CSS parsing, new quiz data, and ZIP integrity are checked in this development pass.
-- Static validation is complete. Full browser/device visual verification is still required; Artemis verification is pending.
+## Validation
+- JavaScript syntax check passed.
+- HTML parsing passed.
+- CSS structure and required feature assertions passed.
+- ZIP integrity passed.
+- Browser/device visual playtest could not be completed in this environment; Artemis verification is pending.
 
 ## Verification status
-
-- Pass 01 — Combat Foundations: implemented and Artemis-verified (per user report).
-- Pass 02 — Atlas Redesign: implemented and verified by the user and Artemis.
-- Pass 03 — New Atlas Destinations + Crucible Readability: implemented; Artemis verification pending.
+- Phases 01 and 02: user- and Artemis-verified.
+- Phase 03A–03D: verified by the user and Artemis (per user report).
+- Phase 04: implemented in this pass; Artemis verification pending.
