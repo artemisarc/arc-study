@@ -1,59 +1,42 @@
-# ARC Study 1.3.0 — Development Pass 04C: Atlas Navigation Redesign
+# ARC Study 1.3.0 — Development Pass 04E: Campaign Music Integration
 
-This development build continues from the Phase 04B readability-fix build. It is a development candidate, not a release candidate.
+This development build continues from the 04D Atlas Map Restoration build. It is a development candidate, not a release candidate.
 
-## Phase 04C changes
+## Phase 04E changes
 
-### Two-page Atlas
-- Replaced the crowded eight-region illustrated map with two focused destination pages.
-- Known Realms contains the four original/core regions: Prismreach, Verdant Engine, Solstice Harbor, and Scriptoria.
-- Outer Realms contains the four expansion regions: Number Rush, Typing Speed, Cosmic Atlas, and Bodyworks.
-- Each page displays exactly four larger destination cards in a responsive 2×2 grid.
-- Cards use translucent, dark-tinted surfaces with restrained region-color accents and readable text.
-- The first page shows only the down navigation arrow; the second page shows only the up arrow. A two-step page indicator reinforces the current position.
-- The selected page is retained while navigating into a region and returning to the Atlas during the same Campaign session.
-- Region unlock logic, cleared status, destination actions, objective panel, Market, and Crucible access are preserved.
+### Original Campaign soundtrack
+- Integrated Oliver's `Location_Ambient.wav` composition as the Campaign exploration soundtrack. It plays across Atlas travel, location exploration, guide conversations, requests, the Market, Codex, and other non-battle Campaign screens.
+- Prepared the exploration composition as a seamless loop using a 4-second equal-power crossfade at the loop seam.
+- Integrated `Battle_3-stages.wav` as the complete battle progression. The full authored progression plays from the beginning of each battle, allowing its three-stage tempo/frequency build to unfold naturally.
+- When the battle progression reaches its end, the soundtrack transitions to a seamless loop of the final high-energy section, prepared with a 3-second equal-power crossfade. This avoids dropping back to the calmer opening stage during long encounters.
+- Added fade transitions between exploration and battle, and fades out when leaving Campaign. Music does not restart when the player opens dialogue or rerenders a battle turn.
+- Added independent Campaign music enable/disable and volume controls in Settings. Existing sound-effect controls remain separate.
+- Added all three compressed MP3 assets to the service-worker precache for offline Campaign playback.
+
+### Audio assets
+- `audio/exploration-loop.mp3` — 93.43-second crossfaded loop.
+- `audio/battle-progression.mp3` — original 149.54-second, three-stage battle composition.
+- `audio/battle-stage3-loop.mp3` — 46.54-second final-stage loop for extended battles.
+- Original user-provided WAV files are not modified; the app uses compressed playback copies to keep the install size practical.
+
+## Atlas baseline retained
+- The illustrated Atlas map remains in place, including terrain, rivers, paths, region landmarks, Wayfarer's Rest, and the player marker.
+- The two-page Known Realms / Outer Realms navigation and four large translucent destination cards remain integrated over the map.
+- Shop and Crucible service navigation remains available.
 
 ## Existing Phase 04 systems retained
-
-
-
-### Combat items and consumables
-- Added stackable Focus Tonics, Ward Charms, and Power Draughts.
-- Focus Tonic restores up to 30 Focus during a battle.
-- Ward Charm prepares a guard that halves the next incoming counterattack.
-- Power Draught increases the next correct strike's damage by 35%.
-- Consumables appear in the battle quick-use area, are consumed on use, and use the shared turn cooldown registry with individual two-turn cooldowns.
-- Prevented wasteful use when an effect is already capped or active.
-- First-time Guardian victories now award a rotating supply item alongside existing XP, Ember, and region-sigil rewards.
-- Added the Well Prepared Journal challenge: use all three consumable types to earn 25 XP and 2 Embers.
-
-### Market and inventory
-- Added consumables to Wayfarer's Market rotating stock, with XP or Ember pricing.
-- Expanded the daily stock to five items.
-- Added a catalog-version migration so existing saves refresh their shop stock once and can see the new consumables immediately.
-- Added a Field Supplies inventory section with item descriptions and stack counts.
-- Preserved weapon and cosmetic purchase/equip behavior.
-
-### Weapons and armory
-- Improved weapon stat hierarchy in the Armory: attack, Focus modifier, ability, Focus cost, and cooldown are easier to scan.
-- Refined weapon card interaction feedback and Market item layout.
-- Preserved existing weapon abilities, balance values, weapon ownership, and equipped-weapon save fields.
-
-## Save compatibility
-- Existing save schema version 6 and storage keys are preserved.
-- Added optional `consumables`, `consumableUses`, and `shopCatalogVersion` fields with safe defaults for older saves.
-- Existing inventory, weapons, region progression, rewards, and save slots remain compatible.
+- Stackable Focus Tonics, Ward Charms, and Power Draughts with battle quick-use actions and individual two-turn cooldowns.
+- Rotating Market stock, XP/Ember pricing, five-item daily stock, and Field Supplies inventory.
+- Weapon ownership, equipped-weapon stats and abilities, existing combat balance, rewards, and progression.
+- Existing save schema and storage keys remain unchanged by this pass.
 
 ## Validation
-- JavaScript syntax check passed.
-- HTML parsing passed.
-- CSS structure and required feature assertions passed.
-- ZIP integrity passed.
-- Browser/device visual playtest could not be completed in this environment; Artemis verification is pending.
+- JavaScript syntax check passed for both inline scripts.
+- HTML parsing and structural checks passed.
+- All three MP3 files were generated and verified with media metadata inspection.
+- Service-worker cache version incremented and all soundtrack assets added to offline precache.
+- ZIP integrity and required-feature assertions passed.
+- Live browser/device listening and visual testing could not be completed in this environment; user/Artemis verification is pending.
 
 ## Verification status
-- Phases 01 and 02: user- and Artemis-verified.
-- Phase 03A–03D: verified by the user and Artemis (per user report).
-- Phase 04 ecosystem systems: implementation carried forward from the prior build; user/Artemis verification remains pending.
-- Phase 04C Atlas redesign: implemented; visual device playtest and user/Artemis verification remain pending.
+- Phase 04E music integration: implemented; real-device playback, mix balance, and loop transitions require user/Artemis verification.
