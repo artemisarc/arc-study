@@ -1,42 +1,42 @@
-# ARC Study 1.3.0 — Development Pass 04E: Campaign Music Integration
+# ARC Study 1.3.0 — Development Pass 05A: Major Content Expansion
 
-This development build continues from the 04D Atlas Map Restoration build. It is a development candidate, not a release candidate.
+This development build continues from 04E Campaign Music Integration. It is a development candidate, not a release candidate.
 
-## Phase 04E changes
+## Phase 05A content
 
-### Original Campaign soundtrack
-- Integrated Oliver's `Location_Ambient.wav` composition as the Campaign exploration soundtrack. It plays across Atlas travel, location exploration, guide conversations, requests, the Market, Codex, and other non-battle Campaign screens.
-- Prepared the exploration composition as a seamless loop using a 4-second equal-power crossfade at the loop seam.
-- Integrated `Battle_3-stages.wav` as the complete battle progression. The full authored progression plays from the beginning of each battle, allowing its three-stage tempo/frequency build to unfold naturally.
-- When the battle progression reaches its end, the soundtrack transitions to a seamless loop of the final high-energy section, prepared with a 3-second equal-power crossfade. This avoids dropping back to the calmer opening stage during long encounters.
-- Added fade transitions between exploration and battle, and fades out when leaving Campaign. Music does not restart when the player opens dialogue or rerenders a battle turn.
-- Added independent Campaign music enable/disable and volume controls in Settings. Existing sound-effect controls remain separate.
-- Added all three compressed MP3 assets to the service-worker precache for offline Campaign playback.
+Added 45 new lessons across the existing four subject areas, without removing or reordering previous lessons:
 
-### Audio assets
-- `audio/exploration-loop.mp3` — 93.43-second crossfaded loop.
-- `audio/battle-progression.mp3` — original 149.54-second, three-stage battle composition.
-- `audio/battle-stage3-loop.mp3` — 46.54-second final-stage loop for extended battles.
-- Original user-provided WAV files are not modified; the app uses compressed playback copies to keep the install size practical.
+- Mathematics: 27 new lessons covering integer operations, algebraic substitution and equations, expansion and factoring, exponent laws, exponential equations, radicals, unit rates, profit and interest, arithmetic and geometric sequences, direct variation, linear models and slope, quadratics, angle relationships, triangle similarity, trigonometry, volume, coordinate transformations, best-fit lines, box plots, percent change, and probability.
+- Science: 6 lessons covering Earth's resources, interactions among Earth's subsystems, biodiversity conservation, climate evidence, the greenhouse effect, and climate impacts/responses.
+- Health: 6 lessons covering assertive communication, public health, evaluating health claims, navigating healthcare, environmental health, and stress/coping/support.
+- English: 6 lessons covering source credibility and bias, expository outlines, synthesis and citations, revision/editing, multimedia presentations, and argument/evidence.
 
-## Atlas baseline retained
-- The illustrated Atlas map remains in place, including terrain, rivers, paths, region landmarks, Wayfarer's Rest, and the player marker.
-- The two-page Known Realms / Outer Realms navigation and four large translucent destination cards remain integrated over the map.
-- Shop and Crucible service navigation remains available.
+Each new lesson includes four flashcards and three multiple-choice questions with answer explanations: 180 new flashcards and 135 new quiz questions. The content is written in original ARC Study language, informed by the user's Combined Notes (Notes 1–17) and supplied Grade 9 Math Review Pack.
 
-## Existing Phase 04 systems retained
-- Stackable Focus Tonics, Ward Charms, and Power Draughts with battle quick-use actions and individual two-turn cooldowns.
-- Rotating Market stock, XP/Ember pricing, five-item daily stock, and Field Supplies inventory.
-- Weapon ownership, equipped-weapon stats and abilities, existing combat balance, rewards, and progression.
-- Existing save schema and storage keys remain unchanged by this pass.
+## Totals after 05A
+
+- 118 lessons across Mathematics, Science, Health, and English.
+- 310 flashcards.
+- 200 quiz questions.
+
+## Compatibility and implementation
+
+- Existing subject IDs, content arrays, progress keys, save structures, installed content packs, and Campaign data remain intact.
+- New lessons/cards/questions are appended to existing subject libraries, so prior subject selection and progress remain compatible.
+- No account, cloud sync, subscription, or educator functionality is introduced in this pass.
+- Service-worker cache incremented to `arc-study-rpg-v33` for offline update delivery.
+- Campaign audio assets and 04D restored Atlas source are retained unchanged.
 
 ## Validation
-- JavaScript syntax check passed for both inline scripts.
-- HTML parsing and structural checks passed.
-- All three MP3 files were generated and verified with media metadata inspection.
-- Service-worker cache version incremented and all soundtrack assets added to offline precache.
-- ZIP integrity and required-feature assertions passed.
-- Live browser/device listening and visual testing could not be completed in this environment; user/Artemis verification is pending.
+
+- JavaScript syntax validation, HTML parse, content-schema checks, duplicate-title checks, quiz-answer index checks, and ZIP integrity validation passed.
+- This environment did not perform a live browser/device playthrough; user/Artemis verification remains pending.
 
 ## Verification status
-- Phase 04E music integration: implemented; real-device playback, mix balance, and loop transitions require user/Artemis verification.
+
+Phase 05A content expansion: implemented; visual rendering, mobile navigation, lesson reading, flashcard interaction, quiz scoring, progress persistence, and offline cache update require user/Artemis verification.
+
+
+## Development Pass 05B — Guided Onboarding & Product Welcome
+
+Introduces a first-run welcome and guided walkthrough covering Home, Study, Flashcards, Quiz, More, the Content Library, Progress, and Settings. The tour has persistent completion/step state, pause/skip/continue controls, and replay entry points from Home, More, and Settings. New synthesized onboarding cues follow the existing sound-effects toggle and intensity. The walkthrough is independent of Campaign save/event state; delayed Campaign notifications now confirm that Campaign is still active before appearing. Existing study progress, content packs, Campaign saves, and music settings are preserved. Static validation only; visual/device and Artemis verification remain pending.
