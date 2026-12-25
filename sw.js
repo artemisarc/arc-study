@@ -1,10 +1,10 @@
-const CACHE='arc-study-rpg-v35';
+const CACHE='arc-study-rpg-exp-v36';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./audio/exploration-loop.mp3','./audio/battle-progression.mp3','./audio/battle-stage3-loop.mp3'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   const keys=await caches.keys();
-  await Promise.all(keys.filter(k=>(k.startsWith('study-')||k.startsWith('arc-'))&&k!==CACHE).map(k=>caches.delete(k)));
+  await Promise.all(keys.filter(k=>(k.startsWith('arc-study-rpg-exp-'))&&k!==CACHE).map(k=>caches.delete(k)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',event=>{

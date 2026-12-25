@@ -1278,6 +1278,114 @@ body.campaign-mode .atlas-v2{max-width:1120px;padding-left:clamp(12px,2.2vw,26px
 @media(max-width:420px){.arc-tour-overlay{padding:12px}.arc-tour-card{border-radius:22px;padding:21px}.arc-tour-art{width:64px;height:64px;font-size:30px;margin-bottom:16px}.arc-tour-card p{font-size:13px}.arc-tour-actions button{padding:10px 11px}}
 @media(prefers-reduced-motion:reduce){.arc-tour-overlay,.arc-tour-card{animation:none!important}}
 
+
+/* ARC 1.3.1 Experimental — unified Liquid Glass design layer */
+:root{
+ --glass-bg:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.76);
+ --glass-line:rgba(255,255,255,.72);--glass-shadow:0 14px 38px rgba(48,58,94,.10),inset 0 1px 0 rgba(255,255,255,.72);
+ --glass-blur:22px;--glass-accent:rgba(132,115,226,.13);
+}
+:root[data-theme="dark"]{
+ --glass-bg:rgba(25,31,49,.68);--glass-strong:rgba(31,39,61,.84);
+ --glass-line:rgba(255,255,255,.13);--glass-shadow:0 16px 42px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08);
+ --glass-accent:rgba(139,124,245,.18);
+}
+:root[data-theme="charcoal"]{
+ --glass-bg:rgba(20,22,27,.76);--glass-strong:rgba(29,31,37,.9);
+ --glass-line:rgba(255,255,255,.11);--glass-shadow:0 18px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);
+ --glass-accent:rgba(126,119,220,.16);
+}
+body{
+ background-image:radial-gradient(ellipse at 8% 0%,rgba(139,123,235,.12),transparent 38%),
+ radial-gradient(ellipse at 96% 16%,rgba(75,190,181,.10),transparent 34%);
+ background-attachment:fixed;
+}
+.panel,.stat,.subject,.more-link,.flash,.option,.lesson,.notice,.nav,.settings-card,.progress-card{
+ border:1px solid var(--glass-line)!important;
+ background:var(--glass-bg)!important;
+ box-shadow:var(--glass-shadow);
+ backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+ -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(145%);
+}
+.panel{border-radius:22px!important;position:relative;overflow:hidden}
+.panel:before,.subject:before,.more-link:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,rgba(255,255,255,.20),transparent 38%,rgba(255,255,255,.035));
+}
+.subject,.more-link,.option,.action,.nav button,select,input,textarea{
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+.subject,.more-link{border-radius:18px!important;position:relative;overflow:hidden}
+.subject:active,.more-link:active,.action:active{transform:scale(.985)}
+.action{
+ border:1px solid rgba(255,255,255,.24)!important;
+ box-shadow:0 7px 18px rgba(76,67,145,.16),inset 0 1px 0 rgba(255,255,255,.24);
+ border-radius:14px!important;
+}
+.action.secondary{
+ background:var(--glass-bg)!important;color:inherit!important;
+ border:1px solid var(--glass-line)!important;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.nav{
+ background:var(--glass-strong)!important;
+ border:1px solid var(--glass-line)!important;
+ box-shadow:0 12px 34px rgba(20,25,50,.12),inset 0 1px 0 rgba(255,255,255,.52);
+ backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);
+}
+.nav button{border-radius:14px!important}
+select,input,textarea,.v3-field{
+ border:1px solid var(--glass-line)!important;
+ background:var(--glass-strong)!important;color:inherit!important;
+ border-radius:13px!important;box-shadow:inset 0 1px 2px rgba(20,25,50,.05);
+}
+.flash{border-radius:24px!important}
+.option{border-radius:15px!important}
+.stat{border-radius:18px!important}
+h1,h2,h3,strong{letter-spacing:-.025em}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .panel,.stat,.subject,.more-link,.flash,.option,.lesson,.notice,.nav{background:rgba(245,247,252,.97)!important}
+ :root[data-theme="dark"] .panel,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .subject,:root[data-theme="dark"] .more-link,:root[data-theme="dark"] .flash,:root[data-theme="dark"] .option,:root[data-theme="dark"] .lesson,:root[data-theme="dark"] .notice,:root[data-theme="dark"] .nav{background:rgba(22,28,44,.98)!important}
+}
+@media(prefers-reduced-motion:reduce){.subject,.more-link,.option,.action,.nav button{transition:none!important}}
+/* Typing Speed activity */
+.typing-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.typing-head h1{margin:0}
+.typing-head .sub{margin:5px 0 0}
+.typing-records,.typing-live-stats,.typing-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.typing-records{margin:12px 0 14px}
+.typing-records>div,.typing-live-stats>div,.typing-result-grid>span{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ padding:12px 7px;border-radius:16px;border:1px solid var(--glass-line);
+ background:var(--glass-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.typing-records strong,.typing-live-stats strong{font-size:25px;font-weight:800;letter-spacing:-.05em}
+.typing-records span,.typing-live-stats span{font-size:9px;letter-spacing:.12em;font-weight:800;opacity:.62}
+.typing-launch{margin:15px 0;border-color:rgba(130,113,230,.28)!important;background:linear-gradient(125deg,rgba(134,115,230,.16),rgba(67,190,180,.12))!important}
+.typing-launch h2{margin:7px 0;font-size:21px}
+.typing-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.typing-controls label,.typing-entry-label{font-size:12px;font-weight:750;display:flex;flex-direction:column;gap:7px}
+.typing-controls select{width:100%;padding:10px}
+.typing-live-stats{grid-column:1/-1;margin-top:2px}
+.typing-prompt{font-size:17px;line-height:1.9;letter-spacing:.015em;font-weight:650;word-break:break-word;min-height:120px}
+.typing-prompt .typed-correct{color:#16a477}
+.typing-prompt .typed-error{color:#e45c6c;background:rgba(228,92,108,.13);border-radius:3px;text-decoration:underline}
+.typing-entry-label{margin:14px 0 7px}
+.typing-entry{width:100%;resize:vertical;min-height:112px;padding:14px;font:600 16px/1.6 system-ui;outline:none}
+.typing-entry:focus{border-color:rgba(130,113,230,.72)!important;box-shadow:0 0 0 3px rgba(130,113,230,.14)}
+.typing-hint{font-size:11px;opacity:.68;margin:7px 2px 13px;line-height:1.5}
+.typing-result{margin:14px 0;text-align:center;background:linear-gradient(135deg,rgba(93,192,165,.15),rgba(133,115,230,.14))!important}
+.typing-result-score{font-size:62px;line-height:1.1;font-weight:850;letter-spacing:-.07em;margin:12px 0}
+.typing-result-score small{font-size:15px;letter-spacing:.08em;margin-left:8px}
+.typing-result-grid{margin:12px 0}
+.typing-result-grid b{font-size:18px}
+.typing-result-grid span{font-size:10px;opacity:.75}
+@media(max-width:480px){
+ .typing-head{align-items:flex-start}.typing-head .action{padding:9px 11px;font-size:12px}
+ .typing-controls{grid-template-columns:1fr 1fr;padding:13px}
+ .typing-prompt{font-size:15px;line-height:1.85}
+ .typing-records strong,.typing-live-stats strong{font-size:22px}
+}
 </style>
 </head>
 <body><div class="app">
@@ -1293,13 +1401,13 @@ const subjectGlyphs={math:"∑",science:"⚛",health:"✚",english:"Aa",numberRu
 subjects.forEach(s=>{if(subjectGlyphs[s.id])s.icon=subjectGlyphs[s.id];});
 let tab="Home",subject="math",lesson=0,card=0,revealed=false,quizIndex=0,selected=null,quizOrder=[];
 let state={attempted:[],correct:[],cardsSeen:[],lessonDone:[],quizHistory:[]};
-try{state={...state,...JSON.parse(localStorage.getItem("study-progress-v2")||"{}")}}catch(e){}
+try{state={...state,...JSON.parse(localStorage.getItem("study-progress-v2-exp")||"{}")}}catch(e){}
 const $=s=>document.querySelector(s),view=$("#view"),current=()=>subjects.find(s=>s.id===subject);
-function save(){localStorage.setItem("study-progress-v2",JSON.stringify(state))}
-function setTab(t){if(t===tab){if(t==="Campaign")render("forward");return;}if(t!=="Campaign")window.ARCStudyMusic?.setMode("off");tab=t;document.body.classList.toggle("campaign-mode",t==="Campaign");const tcMeta=document.querySelector('meta[name="theme-color"]');if(tcMeta)tcMeta.setAttribute("content",t==="Campaign"?"#0a1120":({light:"#f4f6fa",dark:"#0b1020",charcoal:"#030405"})[document.documentElement.dataset.theme||"light"]);const primary=["Home","Campaign","Study","Cards","Quiz"];document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===(primary.includes(t)?t:"More")));playTone("nav");render("forward")}
+function save(){localStorage.setItem("study-progress-v2-exp",JSON.stringify(state))}
+function setTab(t){if(tab==="Study"&&t!=="Study"){stopTypingTicker();typingGameMode=false;}if(t===tab){if(t==="Campaign")render("forward");return;}if(t!=="Campaign")window.ARCStudyMusic?.setMode("off");tab=t;document.body.classList.toggle("campaign-mode",t==="Campaign");const tcMeta=document.querySelector('meta[name="theme-color"]');if(tcMeta)tcMeta.setAttribute("content",t==="Campaign"?"#0a1120":({light:"#f4f6fa",dark:"#0b1020",charcoal:"#030405"})[document.documentElement.dataset.theme||"light"]);const primary=["Home","Campaign","Study","Cards","Quiz"];document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===(primary.includes(t)?t:"More")));playTone("nav");render("forward")}
 function subjectMark(id){const marks={math:"∑",science:"◉",health:"+",english:"A",numberRush:"⌁",typingSpeed:"⌨",cosmicAtlas:"✧",bodyworks:"✚"};return `<span aria-hidden="true">${marks[id]||"▤"}</span>`}
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
-function chooseSubject(v){subject=v;lesson=0;card=0;revealed=false;selected=null;quizIndex=0;quizOrder=[];render()}
+function chooseSubject(v){typingGameMode=false;stopTypingTicker();subject=v;lesson=0;card=0;revealed=false;selected=null;quizIndex=0;quizOrder=[];render()}
 function subjectSelect(){return `<select id="subject-select" aria-label="Choose subject">${subjects.map(s=>`<option value="${s.id}" ${s.id===subject?"selected":""}>${s.name}</option>`).join("")}</select>`}
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function allLessons(){return subjects.reduce((n,s)=>n+s.lessons.length,0)}
@@ -1308,7 +1416,7 @@ function allQuestions(){return subjects.reduce((n,s)=>n+s.quiz.length,0)}
 
 // Version 3.3: layered synthesized interface sound design (no external assets).
 let soundEnabled=true,soundLevel=.90,audioContext=null;
-try{soundEnabled=localStorage.getItem("study-sound-v3")!=="off";soundLevel=Number(localStorage.getItem("study-sound-level-v32")||.90)}catch(e){}
+try{soundEnabled=localStorage.getItem("study-sound-v3-exp")!=="off";soundLevel=Number(localStorage.getItem("study-sound-level-v32-exp")||.90)}catch(e){}
 soundLevel=Math.max(0,Math.min(1,soundLevel));
 
 // Campaign music: Oliver's original compositions. Exploration is a seamless
@@ -1316,8 +1424,8 @@ soundLevel=Math.max(0,Math.min(1,soundLevel));
 // then sustains the final stage with its own seamless loop.
 let campaignMusicEnabled=true,campaignMusicLevel=.85;
 try{
-  campaignMusicEnabled=localStorage.getItem("arc-campaign-music-v1")!=="off";
-  const savedMusicLevel=localStorage.getItem("arc-campaign-music-level-v1");
+  campaignMusicEnabled=localStorage.getItem("arc-campaign-music-v1-exp")!=="off";
+  const savedMusicLevel=localStorage.getItem("arc-campaign-music-level-v1-exp");
   if(savedMusicLevel!==null)campaignMusicLevel=Number(savedMusicLevel);
 }catch(e){}
 campaignMusicLevel=Math.max(0,Math.min(1,campaignMusicLevel));
@@ -1374,8 +1482,8 @@ const ARCStudyMusic=(()=>{
     }
   };
   const setMode=mode=>{requestedMode=mode;applyMode();};
-  const setEnabled=enabled=>{campaignMusicEnabled=!!enabled;try{localStorage.setItem("arc-campaign-music-v1",campaignMusicEnabled?"on":"off");}catch(e){}applyMode();};
-  const setLevel=level=>{campaignMusicLevel=Math.max(0,Math.min(1,Number(level)||0));try{localStorage.setItem("arc-campaign-music-level-v1",String(campaignMusicLevel));}catch(e){}applyMode();};
+  const setEnabled=enabled=>{campaignMusicEnabled=!!enabled;try{localStorage.setItem("arc-campaign-music-v1-exp",campaignMusicEnabled?"on":"off");}catch(e){}applyMode();};
+  const setLevel=level=>{campaignMusicLevel=Math.max(0,Math.min(1,Number(level)||0));try{localStorage.setItem("arc-campaign-music-level-v1-exp",String(campaignMusicLevel));}catch(e){}applyMode();};
   const unlock=()=>{
     if(!campaignMusicEnabled)return;
     if(effectiveMode==="explore"&&exploration.paused)fadeTo(exploration,volumeFor("explore"),.45);
@@ -1425,7 +1533,7 @@ function playTone(kind="tap"){
 
 // ARC 05B: first-run product onboarding. Its state is intentionally independent
 // of Campaign save slots, Campaign event flags, and study-progress storage.
-const ARC_TOUR_KEY="arc-product-tour-v1";
+const ARC_TOUR_KEY="arc-product-tour-v1-exp";
 let arcTourState={completed:false,step:0};
 try{arcTourState={...arcTourState,...JSON.parse(localStorage.getItem(ARC_TOUR_KEY)||"{}")}}catch(e){}
 let arcTourOverlay=null;
@@ -1467,7 +1575,7 @@ function startArcTour(restart=false){
 function maybeStartArcTour(){if(!arcTourState.completed&&!arcTourOverlay&&tab!=="Campaign"){setTimeout(()=>{if(!arcTourState.completed&&tab!=="Campaign"&&!arcTourOverlay)startArcTour(false)},650)}}
 
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-const PACK_DB="study-content-v3",PACK_STORE="packs";
+const PACK_DB="study-content-v3-exp",PACK_STORE="packs";
 function openPackDB(){return new Promise((resolve,reject)=>{
   if(!("indexedDB" in window)){reject(new Error("This browser does not support local pack storage."));return;}
   const req=indexedDB.open(PACK_DB,1);
@@ -1524,6 +1632,107 @@ async function renderPackList(){
   }catch(e){host.innerHTML='<div class="empty">Local content-pack storage is unavailable in this browser.</div>';}
 }
 
+
+// ARC 1.3.1 Experimental — Typing Speed activity.
+// Independent local records; does not alter the existing lesson/Campaign save schema.
+let typingGameMode=false, typingDuration=60, typingStartedAt=0, typingTicker=null, typingFinished=false;
+let typingDraft="";
+const typingPassages={
+  beginner:[
+    "A steady pace helps build strong typing skills. Start slowly, keep your hands relaxed, and focus on accuracy before speed.",
+    "Practice a little each day. Good habits make typing easier, clearer, and more comfortable over time."
+  ],
+  intermediate:[
+    "Clear communication depends on careful choices. A thoughtful writer organizes ideas, checks details, and shares information in a way that others can understand.",
+    "Scientific progress begins with observation. Researchers ask questions, collect evidence, compare results, and explain what the evidence can support."
+  ],
+  advanced:[
+    "Reliable information requires more than a confident explanation. Consider the source, examine its evidence, identify possible bias, and distinguish a measured conclusion from an unsupported assumption.",
+    "An ecosystem is a network of relationships among organisms and their surroundings. A change in one population can influence food webs, resource availability, and the stability of the wider system."
+  ]
+};
+let typingDifficulty="beginner", typingPassage="";
+let typingRecords={bestWpm:0,bestAccuracy:0,tests:0,lastWpm:0,lastAccuracy:0};
+try{typingRecords={...typingRecords,...JSON.parse(localStorage.getItem("arc-typing-records-v1-exp")||"{}")}}catch(e){}
+function typingEscape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function typingStats(value, passage, elapsed){
+  let correct=0, errors=0;
+  for(let i=0;i<value.length;i++){if(value[i]===passage[i])correct++;else errors++;}
+  const minutes=Math.max(elapsed/60000,1/60000);
+  const wpm=Math.max(0,Math.round((correct/5)/minutes));
+  const accuracy=value.length?Math.round(correct/value.length*100):100;
+  return {correct,errors,wpm,accuracy};
+}
+function stopTypingTicker(){if(typingTicker){clearInterval(typingTicker);typingTicker=null;}}
+function startTypingTest(){
+  stopTypingTicker();typingDraft="";typingFinished=false;typingStartedAt=0;
+  const list=typingPassages[typingDifficulty]||typingPassages.beginner;
+  typingPassage=list[Math.floor(Math.random()*list.length)];
+  renderTypingGame();
+  const field=$("#typing-entry");if(field)field.focus();
+}
+function finishTypingTest(){
+  if(typingFinished)return;
+  typingFinished=true;stopTypingTicker();
+  const elapsed=Math.max(1,Math.min(typingDuration*1000,Date.now()-typingStartedAt));
+  const result=typingStats(typingDraft,typingPassage,elapsed);
+  typingRecords.tests=(typingRecords.tests||0)+1;
+  typingRecords.lastWpm=result.wpm;typingRecords.lastAccuracy=result.accuracy;
+  typingRecords.bestWpm=Math.max(typingRecords.bestWpm||0,result.wpm);
+  typingRecords.bestAccuracy=Math.max(typingRecords.bestAccuracy||0,result.accuracy);
+  try{localStorage.setItem("arc-typing-records-v1-exp",JSON.stringify(typingRecords))}catch(e){}
+  renderTypingGame(result);
+}
+function renderTypingGame(result=null){
+  stopTypingTicker();
+  const elapsed=typingStartedAt?Date.now()-typingStartedAt:0;
+  const remaining=Math.max(0,Math.ceil((typingDuration*1000-elapsed)/1000));
+  const stats=typingStats(typingDraft,typingPassage,Math.max(1,elapsed));
+  const typedMarkup=typingPassage.split("").map((ch,i)=>{
+    const typed=typingDraft[i];
+    const cls=typed===undefined?"":(typed===ch?"typed-correct":"typed-error");
+    const safe=ch===" "?"&nbsp;":typingEscape(ch);
+    return `<span class="${cls}">${safe}</span>`;
+  }).join("");
+  view.innerHTML=`<div class="eyebrow">TYPING SPEED · KEYSTONE DISTRICT</div>
+  <div class="typing-head"><div><h1>Typing challenge</h1><p class="sub">Build speed without sacrificing accuracy.</p></div><button class="action secondary" id="typing-back">← Subject</button></div>
+  <div class="typing-records"><div><strong>${typingRecords.bestWpm||0}</strong><span>BEST WPM</span></div><div><strong>${typingRecords.bestAccuracy||0}%</strong><span>BEST ACCURACY</span></div><div><strong>${typingRecords.tests||0}</strong><span>TESTS</span></div></div>
+  ${result?`<div class="typing-result panel"><div class="eyebrow">TEST COMPLETE</div><div class="typing-result-score">${result.wpm}<small>WPM</small></div><div class="typing-result-grid"><span><b>${result.accuracy}%</b>Accuracy</span><span><b>${result.errors}</b>Errors</span><span><b>${result.correct}</b>Correct characters</span></div><p class="sub">${result.accuracy>=97?"Excellent precision. Keep that rhythm.":result.accuracy>=90?"Good work. A little more accuracy will make your speed count.":"Slow down slightly and focus on clean, consistent typing."}</p></div>`:""}
+  <div class="typing-controls panel">
+    <label>Duration <select id="typing-duration"><option value="15" ${typingDuration===15?"selected":""}>15 seconds</option><option value="30" ${typingDuration===30?"selected":""}>30 seconds</option><option value="60" ${typingDuration===60?"selected":""}>60 seconds</option><option value="120" ${typingDuration===120?"selected":""}>120 seconds</option></select></label>
+    <label>Difficulty <select id="typing-difficulty"><option value="beginner" ${typingDifficulty==="beginner"?"selected":""}>Beginner</option><option value="intermediate" ${typingDifficulty==="intermediate"?"selected":""}>Intermediate</option><option value="advanced" ${typingDifficulty==="advanced"?"selected":""}>Advanced</option></select></label>
+    <div class="typing-live-stats"><div><strong id="typing-wpm">${typingStartedAt?stats.wpm:0}</strong><span>WPM</span></div><div><strong id="typing-accuracy">${typingStartedAt?stats.accuracy:100}%</strong><span>ACCURACY</span></div><div><strong id="typing-time">${remaining}</strong><span>SECONDS</span></div></div>
+  </div>
+  <div class="typing-prompt panel" aria-label="Text to type">${typedMarkup}</div>
+  ${typingFinished?`<button class="action" id="typing-retry" style="width:100%">Try another passage</button>`:`<label class="typing-entry-label" for="typing-entry">Type the passage here</label><textarea id="typing-entry" class="typing-entry" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here…">${typingEscape(typingDraft)}</textarea><div class="typing-hint">The timer starts with your first keystroke. Mistakes count toward accuracy; backspace is allowed.</div><button class="action secondary" id="typing-restart" style="width:100%">Restart test</button>`}`;
+  $("#typing-back").onclick=()=>{typingGameMode=false;stopTypingTicker();render()};
+  const dur=$("#typing-duration"),diff=$("#typing-difficulty");
+  dur.onchange=()=>{typingDuration=Number(dur.value);startTypingTest()};
+  diff.onchange=()=>{typingDifficulty=diff.value;startTypingTest()};
+  if($("#typing-retry"))$("#typing-retry").onclick=startTypingTest;
+  if($("#typing-restart"))$("#typing-restart").onclick=startTypingTest;
+  const field=$("#typing-entry");
+  if(field){
+    field.addEventListener("input",()=>{
+      if(typingFinished)return;
+      typingDraft=field.value.slice(0,typingPassage.length+20);
+      if(!typingStartedAt){typingStartedAt=Date.now();typingTicker=setInterval(updateTypingLive,200);}
+      updateTypingLive();
+      if(typingDraft.length>=typingPassage.length)finishTypingTest();
+    });
+  }
+}
+function updateTypingLive(){
+  if(!typingStartedAt||typingFinished)return;
+  const elapsed=Date.now()-typingStartedAt;
+  const stats=typingStats(typingDraft,typingPassage,elapsed);
+  const w=$("#typing-wpm"),a=$("#typing-accuracy"),t=$("#typing-time");
+  if(w)w.textContent=stats.wpm;
+  if(a)a.textContent=stats.accuracy+"%";
+  if(t)t.textContent=Math.max(0,Math.ceil((typingDuration*1000-elapsed)/1000));
+  if(elapsed>=typingDuration*1000)finishTypingTest();
+}
+
 function render(direction="forward"){
 view.classList.remove("view-enter","view-enter-back");void view.offsetWidth;view.classList.add(direction==="back"?"view-enter-back":"view-enter");
 let s=current();
@@ -1559,13 +1768,13 @@ if(tab==="Campaign"){
     {id:"bodyworks",name:"Bodyworks",subject:"Human Anatomy",tag:"THE LIVING BLUEPRINT",tone:"rose",icon:"✚",npc:"Dr. Bea Marrow",role:"Anatomy Guide",intro:"The final destination is a living blueprint. Here, the traveler learns that the Quiet has been separating the Atlas's systems — and that restoration means reconnecting all eight regions.",lines:["Welcome to Bodyworks. I'm Dr. Bea Marrow. Nova's chart brought you here, and I think I finally understand what the Atlas has been trying to show us.","This blueprint models the human body: organs, nerves, muscles, blood, and all the systems that depend on one another. None can thrive alone.","The Anatomy Architect has separated the blueprint into isolated pieces. It believes a system is safer when every part works alone. The Quiet has been teaching that same lesson to the eight regions.","Mira's measures, Pip's living network, Sana's channels, Orin's story, Tessa's rhythm, Lex's message, and Nova's perspective are not separate solutions. They are parts of one answer.","The Quiet is the fear of connection made into a force. We cannot defeat it by making one region stronger than the rest. We restore the Atlas by choosing to keep every path open."],boss:"The Anatomy Architect",bossTitle:"Keeper of the Living Blueprint",bossIntro:"The Anatomy Architect has divided the living blueprint into isolated systems. Reconnect them and complete the eight-region journey.",bossTaunt:"One system. One purpose. Remove every dependency and nothing can fail.",bossCounter:"A vital connection is missing. The blueprint rejects the separation.",bossHurt:"The pathways are reconnecting… I can feel the whole again.",bossDefeat:"The blueprint is whole. Eight regions, one Atlas. The routes are yours to keep open.",minion:{name:"Cellular Sentinel",faction:"ANATOMY ARCHITECT",icon:"✚",hp:96,attack:12,reward:26}}
   ];
   const defaults={schemaVersion:6,campaignEvents:{},storyFlags:{},relationships:{},guideRequests:{},weaponsOwned:[],equippedWeapon:"trailblade",xp:0,xpWallet:0,cleared:[],cosmetics:[],coins:0,embers:0,shopPurchases:{},shopDay:"",shopStock:[],shopCatalogVersion:2,consumables:{},consumableUses:{},encounterClaims:{},loreFlags:{},challengeFlags:{},replayClaims:{},factionsDefeated:[],crucibleClaims:{},crucibleBest:0,avatar:{name:"Explorer",style:"wanderer",skin:"#f2c6a0",hair:"#49372f",outfit:"#7864d8",accent:"#f2bd58",cosmetic:"none"},seen:{}};
-  const SAVE_KEYS=["arc-rpg-slot-1","arc-rpg-slot-2"],ACTIVE_KEY="arc-rpg-active-slot";
+  const SAVE_KEYS=["arc-rpg-slot-1-exp","arc-rpg-slot-2-exp"],ACTIVE_KEY="arc-rpg-active-slot-exp";
   let activeSaveSlot=Math.min(2,Math.max(1,Number(localStorage.getItem(ACTIVE_KEY)||1)));
   // One-time migration: the pre-1.0 single Campaign save becomes Slot 1.
-  try{if(!localStorage.getItem(SAVE_KEYS[0])&&!localStorage.getItem(SAVE_KEYS[1])){const legacy=localStorage.getItem("arc-rpg-v1");if(legacy)localStorage.setItem(SAVE_KEYS[0],legacy);}}catch(e){}
+  try{if(!localStorage.getItem(SAVE_KEYS[0])&&!localStorage.getItem(SAVE_KEYS[1])){const legacy=localStorage.getItem("arc-rpg-v1-exp");if(legacy)localStorage.setItem(SAVE_KEYS[0],legacy);}}catch(e){}
   const normalizeGame=raw=>({...defaults,...raw,schemaVersion:6,relationships:{...(raw.relationships||{})},guideRequests:{...(raw.guideRequests||{})},xpWallet:raw.xpWallet??raw.xp??0,weaponsOwned:[...new Set(["trailblade",...(raw.weaponsOwned||[])])],equippedWeapon:raw.equippedWeapon||"trailblade",shopPurchases:{...(raw.shopPurchases||{})},shopCatalogVersion:raw.shopCatalogVersion||0,consumables:{...(raw.consumables||{})},consumableUses:{...(raw.consumableUses||{})},loreFlags:{...(raw.loreFlags||{})},campaignEvents:{...(raw.campaignEvents||{})},storyFlags:{...(raw.storyFlags||{})},encounterClaims:{...(raw.encounterClaims||{})},avatar:{...defaults.avatar,...(raw.avatar||{})},challengeFlags:{...(raw.challengeFlags||{})},factionsDefeated:[...(raw.factionsDefeated||[])],seen:{...(raw.seen||{})},replayClaims:{...(raw.replayClaims||{})},crucibleClaims:{...(raw.crucibleClaims||{})},cosmetics:[...(raw.cosmetics||[])],cleared:[...(raw.cleared||[])]});
   let game=defaults;try{game=normalizeGame(JSON.parse(localStorage.getItem(SAVE_KEYS[activeSaveSlot-1])||"{}"));}catch(e){}
-  const persist=()=>{game.schemaVersion=6;const data=JSON.stringify(game);localStorage.setItem(SAVE_KEYS[activeSaveSlot-1],data);localStorage.setItem("arc-rpg-v1",data);localStorage.setItem(ACTIVE_KEY,String(activeSaveSlot));};
+  const persist=()=>{game.schemaVersion=6;const data=JSON.stringify(game);localStorage.setItem(SAVE_KEYS[activeSaveSlot-1],data);localStorage.setItem("arc-rpg-v1-exp",data);localStorage.setItem(ACTIVE_KEY,String(activeSaveSlot));};
   let battleItemReady=null,battleDamageBoost=1;
   let screen="map",activeRegion="math",atlasPage=0,dialogueIndex=0,dialogueRepeat=false,mapVisits=0,encounterPopupTimer=null,pendingEventDialogue=false,devTapCount=0,bossReturnScreen="location",lastBossReward="",bossQuestions=[],bossIndex=0,bossHP=3,lives=3,bossFeedback="",avatarOpen=false,bossPerfect=true,crucibleQuestions=[],crucibleIndex=0,crucibleScore=0,crucibleTime=15,crucibleTimer=null,crucibleFeedback="";
   const esc=escapeHtml;
@@ -1954,8 +2163,8 @@ view.innerHTML=`<div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p clas
 view.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeChoice);playTone("success");render()});
 $("#settings-music").onclick=()=>{window.ARCStudyMusic?.setEnabled(!campaignMusicEnabled);render()};
 $("#music-level").oninput=e=>{window.ARCStudyMusic?.setLevel(e.target.value)};
-$("#settings-sound").onclick=()=>{soundEnabled=!soundEnabled;try{localStorage.setItem("study-sound-v3",soundEnabled?"on":"off")}catch(e){}if(soundEnabled)playTone("success");render()};
-$("#sound-level").oninput=e=>{soundLevel=Number(e.target.value);try{localStorage.setItem("study-sound-level-v32",String(soundLevel))}catch(err){}playTone("tap")};
+$("#settings-sound").onclick=()=>{soundEnabled=!soundEnabled;try{localStorage.setItem("study-sound-v3-exp",soundEnabled?"on":"off")}catch(e){}if(soundEnabled)playTone("success");render()};
+$("#sound-level").oninput=e=>{soundLevel=Number(e.target.value);try{localStorage.setItem("study-sound-level-v32-exp",String(soundLevel))}catch(err){}playTone("tap")};
 $("#settings-library").onclick=()=>setTab("Library");
 $("#settings-tour").onclick=()=>startArcTour(true);
 }
@@ -2028,9 +2237,14 @@ view.innerHTML=`<div class="eyebrow">YOUR STUDY SPACE</div><h1>Your dashboard.</
 view.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>{chooseSubject(b.dataset.subject);setTab("Study")});const homeTour=$("#home-tour");if(homeTour)homeTour.onclick=()=>startArcTour(true);$("#start").onclick=()=>setTab("Study");if($("#start-campaign"))$("#start-campaign").onclick=()=>setTab("Campaign");
 }
 if(tab==="Study"){
-let l=s.lessons[lesson];view.innerHTML=`<div class="eyebrow">LEARN AT YOUR PACE</div><h1>Study</h1>${subjectSelect()}<div class="lesson-meta"><span class="eyebrow">${l.unit}</span><span class="pill">${lesson+1} / ${s.lessons.length}</span></div><h2>${l.title}</h2><div class="panel lesson">${l.body.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") }<div class="source">SOURCE: ${l.source}</div></div>
+if(subject==="typingSpeed" && typingGameMode){renderTypingGame();return;}
+let l=s.lessons[lesson];
+view.innerHTML=`<div class="eyebrow">LEARN AT YOUR PACE</div><h1>Study</h1>${subjectSelect()}
+${subject==="typingSpeed"?`<div class="typing-launch panel"><div class="eyebrow">NEW PRACTICE ACTIVITY</div><h2>Typing speed challenge</h2><p class="sub">Take a timed test, watch your WPM update live, and build a personal speed record.</p><button class="action" id="open-typing-game" style="width:100%">Start typing challenge →</button></div>`:""}
+<div class="lesson-meta"><span class="eyebrow">${l.unit}</span><span class="pill">${lesson+1} / ${s.lessons.length}</span></div><h2>${l.title}</h2><div class="panel lesson">${l.body.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") }<div class="source">SOURCE: ${l.source}</div></div>
 <div class="actions"><button class="action secondary" id="prev" ${lesson===0?"disabled":""}>Previous</button><button class="action" id="next">${lesson===s.lessons.length-1?"Finish subject":"Next lesson"}</button></div><button class="action secondary" id="to-cards" style="width:100%;margin-top:10px">Practice with flashcards →</button>`;
 $("#subject-select").onchange=e=>chooseSubject(e.target.value);$("#prev").onclick=()=>{lesson=Math.max(0,lesson-1);render()};$("#next").onclick=()=>{state.lessonDone=[...new Set([...state.lessonDone,subject+":"+lesson])];save();if(lesson<s.lessons.length-1)lesson++;render()};$("#to-cards").onclick=()=>setTab("Cards");
+const typingLaunch=$("#open-typing-game");if(typingLaunch)typingLaunch.onclick=()=>{typingGameMode=true;startTypingTest()};
 }
 if(tab==="Cards"){
 let c=s.cards[card];view.innerHTML=`<div class="eyebrow">ACTIVE RECALL</div><h1>Flashcards</h1>${subjectSelect()}<div class="row" style="margin:5px 0 12px"><span class="eyebrow">CARD ${card+1} OF ${s.cards.length}</span><span class="eyebrow">TAP TO FLIP</span></div><div class="flash" id="flip"><small>${revealed?"ANSWER":"QUESTION"}</small><p>${revealed?c[1]:c[0]}</p><small>${revealed?"Tap to see question":"Think first, then reveal"}</small></div><div class="actions"><button class="action secondary" id="card-prev" ${card===0?"disabled":""}>Previous</button><button class="action" id="card-next">${card===s.cards.length-1?"Start again":"Next card"}</button></div><p class="sub" style="text-align:center;margin-top:15px">Try to answer from memory before revealing the back. Cards are grouped by subject.</p>`;
@@ -2057,10 +2271,10 @@ function applyTheme(mode){
   document.documentElement.dataset.theme=selected;
   const colors={light:"#f4f6fa",dark:"#0b1020",charcoal:"#030405"};
   document.querySelector('meta[name="theme-color"]').setAttribute("content",colors[selected]);
-  try{localStorage.setItem("study-theme-v21",selected)}catch(e){}
+  try{localStorage.setItem("study-theme-v21-exp",selected)}catch(e){}
 }
 let savedTheme="light";
-try{savedTheme=localStorage.getItem("study-theme-v21")||"light"}catch(e){}
+try{savedTheme=localStorage.getItem("study-theme-v21-exp")||"light"}catch(e){}
 applyTheme(savedTheme);
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.id&&!b.hasAttribute("data-option")&&!b.hasAttribute("data-subject")&&!b.hasAttribute("data-remove-pack")&&!b.hasAttribute("data-open")&&!b.hasAttribute("data-tab"))playTone("tap");},{passive:true});
 loadInstalledPacks().then(()=>{render();maybeStartArcTour()});

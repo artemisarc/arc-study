@@ -1,3 +1,44 @@
+# ARC Study 1.3.1 Experimental — Typing Speed & Liquid Glass
+
+**Branch parent:** ARC Study 1.3.0 FINAL BUILD (05C No Credits lineage as supplied by the user).  
+**Branch status:** Experimental side branch; not an official release.  
+**Baseline archive:** `ARC Study 1.3.0 FINAL BUILD.zip`
+
+## Experimental Pass 1 — Typing Speed & Liquid Glass
+
+### Typing Speed activity
+
+- Added a dedicated timed typing challenge inside the existing Typing Speed subject; no ninth subject was created.
+- Durations: 15, 30, 60, and 120 seconds.
+- Difficulty choices: Beginner, Intermediate, and Advanced passages.
+- Live WPM, accuracy, and remaining-time indicators.
+- Character-level correct/error highlighting, editable input, and completion when the passage is finished or the timer expires.
+- Results include WPM, accuracy, errors, and correct characters.
+- Personal bests and test count are stored separately under `arc-typing-records-v1`; existing study and Campaign save schemas are not changed.
+- The activity is intentionally not wired to Campaign XP in this experimental pass, avoiding unintended changes to Campaign progression and reward balance.
+
+### Liquid Glass visual system
+
+- Added a unified translucent glass layer across panels, subject rows, navigation, stats, menus, flashcards, options, and form controls.
+- Added adaptive glass surfaces for light, dark, and charcoal themes, with blur/saturation, subtle highlights, depth, and restrained interaction transitions.
+- Added reduced-motion handling and a fallback for browsers without backdrop-filter support.
+- Kept text-heavy lesson content on readable surfaces rather than making every text area translucent.
+
+### Compatibility
+
+- Existing eight subjects, lessons, flashcards, quizzes, Campaign regions, Campaign saves, audio assets, onboarding state, content-pack logic, and local progress keys are retained.
+- New typing records use a separate local-storage key.
+- Service-worker cache incremented to `arc-study-rpg-v36`.
+- Experimental branch only; no automatic migration or change to the existing Campaign save schema.
+
+### Validation status
+
+- Static HTML parsing, JavaScript syntax validation, content/manifest parsing, and ZIP integrity checks are intended as build checks.
+- No live browser/device playthrough or Artemis verification has been performed in this environment.
+- Mobile keyboard behavior, timer accuracy under backgrounding, visual contrast across devices, offline update behavior, and full Campaign regression require user/Artemis testing.
+
+---
+
 # ARC Study 1.3.0 — Development Pass 05A: Major Content Expansion
 
 This development build continues from 04E Campaign Music Integration. It is a development candidate, not a release candidate.

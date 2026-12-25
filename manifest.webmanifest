@@ -1,6 +1,6 @@
 {
-  "name": "ARC Study \u2014 Adaptive Resource Center",
-  "short_name": "ARC Study",
+  "name": "ARC Study Experimental",
+  "short_name": "ARC Exp",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
