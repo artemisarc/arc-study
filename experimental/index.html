@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="ARC Study">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>ARC Study — Adaptive Resource Center</title>
+<title>ARC Study 1.3.2 EXPERIMENTS — Adaptive Resource Center</title>
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#202329;--muted:#777d87;--line:#e8e8e4;--accent:#344b70;--soft:#edf1f6;--green:#287b58;--red:#b54e4e;--shadow:0 8px 28px rgba(24,35,50,.055)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -1386,10 +1386,175 @@ h1,h2,h3,strong{letter-spacing:-.025em}
  .typing-prompt{font-size:15px;line-height:1.85}
  .typing-records strong,.typing-live-stats strong{font-size:22px}
 }
+
+
+/* ================================================================
+   ARC STUDY 1.3.2 EXPERIMENTS — GLASS OVERDRIVE / MOTION EXCESS
+   Deliberately extravagant visual experiment. Text surfaces retain
+   contrast; reduced-motion preferences remain respected.
+   ================================================================ */
+:root{
+ --arc-glass:rgba(255,255,255,.34);
+ --arc-glass-strong:rgba(255,255,255,.52);
+ --arc-glass-line:rgba(255,255,255,.58);
+ --arc-glass-shadow:0 18px 48px rgba(38,48,78,.16),inset 0 1px 0 rgba(255,255,255,.72);
+ --arc-motion:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme="dark"],:root[data-theme="charcoal"]{
+ --arc-glass:rgba(28,36,57,.48);
+ --arc-glass-strong:rgba(37,47,72,.68);
+ --arc-glass-line:rgba(255,255,255,.18);
+ --arc-glass-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16);
+}
+@keyframes arcGlassDrift{0%,100%{background-position:0% 50%;transform:translate3d(0,0,0)}50%{background-position:100% 50%;transform:translate3d(0,-3px,0)}}
+@keyframes arcGlassShine{0%{transform:translateX(-130%) skewX(-18deg);opacity:0}18%{opacity:.72}55%,100%{transform:translateX(230%) skewX(-18deg);opacity:0}}
+@keyframes arcFloatWild{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}30%{transform:translate3d(0,-5px,0) rotate(.35deg)}65%{transform:translate3d(0,2px,0) rotate(-.25deg)}}
+@keyframes arcPulseWild{0%,100%{box-shadow:var(--arc-glass-shadow),0 0 0 0 rgba(139,125,255,0)}50%{box-shadow:var(--arc-glass-shadow),0 0 0 7px rgba(139,125,255,.10),0 0 34px rgba(106,177,255,.18)}}
+@keyframes arcOrbitGlow{0%{filter:hue-rotate(0deg);background-position:0% 50%}50%{filter:hue-rotate(28deg);background-position:100% 50%}100%{filter:hue-rotate(0deg);background-position:0% 50%}}
+@keyframes arcButtonBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-3px) scale(1.025)}65%{transform:translateY(1px) scale(.99)}}
+@keyframes arcEntranceChaos{0%{opacity:0;transform:translateY(24px) scale(.91) rotateX(12deg);filter:blur(9px)}65%{opacity:1;filter:blur(0);transform:translateY(-3px) scale(1.012) rotateX(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes arcCampaignAura{0%,100%{opacity:.35;transform:scale(.92) rotate(0deg)}50%{opacity:.8;transform:scale(1.12) rotate(9deg)}}
+@keyframes arcMapShimmer{0%{background-position:0% 0%}100%{background-position:180% 100%}}
+@keyframes arcPinBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.08)}}
+
+/* Glass becomes a material language across the whole product. */
+.panel,.subject,.card,.stat,.more-link,.flash,.quiz-option,.lesson-card,
+.typing-controls,.typing-records,.typing-live-stats,.typing-result,
+.avatar-card,.inventory-item,.weapon-item,.challenge-row,.campaign-stat,
+.campaign-next,.campaign-region,.campaign-chapter,.rpg-status,.rpg-questline,
+.rpg-feature-button,.location-card,.npc-card,.boss-card,.boss-arena,
+.rpg-shop-hero,.shop-item,.lore-card,.crucible-card,.crucible-hero,
+.reward-card,.rpg-challenge,.dialogue-box,.inventory-hero{
+ backdrop-filter:blur(24px) saturate(1.7) contrast(1.04);
+ -webkit-backdrop-filter:blur(24px) saturate(1.7) contrast(1.04);
+ border-color:var(--arc-glass-line)!important;
+ box-shadow:var(--arc-glass-shadow);
+}
+.panel,.subject,.card,.stat,.more-link,.flash,.quiz-option,.lesson-card,
+.typing-controls,.typing-records,.typing-live-stats,.typing-result{
+ position:relative;overflow:hidden;
+}
+.panel::after,.subject::after,.card::after,.more-link::after,.flash::after,
+.campaign-next::after,.campaign-region::after,.campaign-stat::after,
+.shop-item::after,.inventory-item::after,.weapon-item::after{
+ content:"";position:absolute;inset:-1px auto -1px -45%;width:32%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);
+ transform:skewX(-18deg);animation:arcGlassShine 7.5s ease-in-out infinite;
+}
+.panel,.subject,.card,.stat,.more-link,.flash,.quiz-option,.lesson-card,
+.typing-controls,.typing-records,.typing-live-stats,.typing-result{
+ background:linear-gradient(135deg,var(--arc-glass-strong),var(--arc-glass) 48%,rgba(155,185,255,.12))!important;
+}
+.panel,.subject,.card,.stat,.more-link,.flash,.quiz-option,.lesson-card,
+.campaign-next,.campaign-region,.campaign-stat,.shop-item,.inventory-item,.weapon-item{
+ transition:transform .55s var(--arc-motion),box-shadow .55s var(--arc-motion),border-color .45s ease,filter .45s ease!important;
+}
+.panel:hover,.subject:hover,.card:hover,.more-link:hover,.campaign-region:hover,
+.campaign-next:hover,.shop-item:hover,.inventory-item:hover,.weapon-item:hover{
+ transform:translateY(-5px) scale(1.012);filter:saturate(1.15);
+ box-shadow:0 24px 55px rgba(48,67,115,.2),inset 0 1px 0 rgba(255,255,255,.72)!important;
+}
+button,.action,.nav button,.rpg-feature-button,.rpg-exit,.rpg-profile,.campaign-exit{
+ transition:transform .32s var(--arc-motion),filter .32s ease,box-shadow .32s ease!important;
+}
+button:hover,.action:hover,.nav button:hover,.rpg-feature-button:hover,.campaign-exit:hover{
+ transform:translateY(-3px) scale(1.035);filter:brightness(1.07) saturate(1.2);
+}
+button:active,.action:active,.nav button:active{transform:translateY(2px) scale(.965)!important}
+
+/* Campaign: the map, HUD, region cards, encounters and menus all become glass. */
+body.campaign-mode #view{
+ background:radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.36),transparent 34%),
+ radial-gradient(ellipse at 90% 28%,rgba(132,173,255,.24),transparent 38%),
+ linear-gradient(145deg,#c5cce9 0%,#d9c4e8 36%,#b8d8d5 72%,#e8d6b9 100%)!important;
+ background-size:180% 180%!important;animation:arcGlassDrift 18s ease-in-out infinite!important;
+}
+body.campaign-mode .app{background:transparent!important}
+body.campaign-mode .rpg-shell{position:relative;isolation:isolate}
+body.campaign-mode .rpg-shell::before{
+ content:"";position:fixed;z-index:-1;inset:-20%;pointer-events:none;
+ background:radial-gradient(circle at 18% 25%,rgba(255,255,255,.42),transparent 18%),
+ radial-gradient(circle at 76% 66%,rgba(132,159,255,.24),transparent 22%),
+ radial-gradient(circle at 48% 88%,rgba(255,183,213,.24),transparent 18%);
+ filter:blur(24px);animation:arcCampaignAura 12s ease-in-out infinite alternate;
+}
+body.campaign-mode .rpg-status,body.campaign-mode .rpg-questline,
+body.campaign-mode .rpg-feature-button,body.campaign-mode .rpg-exit,
+body.campaign-mode .rpg-profile,body.campaign-mode .campaign-region,
+body.campaign-mode .campaign-stat,body.campaign-mode .campaign-next,
+body.campaign-mode .rpg-shop-hero,body.campaign-mode .shop-item,
+body.campaign-mode .lore-card,body.campaign-mode .crucible-card,
+body.campaign-mode .crucible-hero,body.campaign-mode .npc-card,
+body.campaign-mode .boss-card,body.campaign-mode .reward-card,
+body.campaign-mode .rpg-challenge,body.campaign-mode .inventory-hero,
+body.campaign-mode .inventory-item,body.campaign-mode .challenge-row,
+body.campaign-mode .weapon-item{
+ background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.27) 52%,rgba(184,204,255,.25))!important;
+ color:#35405f!important;border:1px solid rgba(255,255,255,.72)!important;
+ box-shadow:0 14px 36px rgba(67,73,119,.17),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.2)!important;
+ backdrop-filter:blur(26px) saturate(1.8)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8)!important;
+}
+body.campaign-mode .rpg-status small,body.campaign-mode .rpg-questline p,
+body.campaign-mode .shop-item p,body.campaign-mode .lore-card p,
+body.campaign-mode .crucible-card p,body.campaign-mode .crucible-hero p,
+body.campaign-mode .npc-copy p,body.campaign-mode .boss-card p,
+body.campaign-mode .reward-card small,body.campaign-mode .rpg-challenge small,
+body.campaign-mode .campaign-region small{color:#586583!important}
+body.campaign-mode .rpg-map-viewport{
+ border:1px solid rgba(255,255,255,.82)!important;border-radius:30px!important;
+ box-shadow:0 24px 65px rgba(61,66,111,.25),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(20px) saturate(1.45);-webkit-backdrop-filter:blur(20px) saturate(1.45);
+}
+body.campaign-mode .rpg-map-viewport::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.24) 48%,transparent 68%);
+ background-size:220% 220%;animation:arcMapShimmer 12s linear infinite;
+}
+body.campaign-mode .rpg-pin .pin-icon{animation:arcPinBounce 3.6s ease-in-out infinite}
+body.campaign-mode .rpg-pin:nth-child(3n) .pin-icon{animation-delay:-1.1s}
+body.campaign-mode .rpg-pin:nth-child(4n) .pin-icon{animation-delay:-2.2s}
+body.campaign-mode .rpg-status{animation:arcPulseWild 6s ease-in-out infinite}
+body.campaign-mode .rpg-questline{animation:arcFloatWild 7s ease-in-out infinite}
+body.campaign-mode .campaign-region:nth-child(odd),body.campaign-mode .shop-item:nth-child(odd){animation:arcFloatWild 8s ease-in-out infinite}
+body.campaign-mode .campaign-region:nth-child(even),body.campaign-mode .shop-item:nth-child(even){animation:arcFloatWild 9s ease-in-out -3s infinite}
+body.campaign-mode .dialogue-box{
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(235,239,255,.72))!important;
+ border:1px solid rgba(255,255,255,.9)!important;border-radius:28px!important;
+ box-shadow:0 28px 90px rgba(38,43,83,.35),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(32px) saturate(1.8)!important;-webkit-backdrop-filter:blur(32px) saturate(1.8)!important;
+}
+body.campaign-mode .dialogue-overlay{backdrop-filter:blur(15px) saturate(1.35);-webkit-backdrop-filter:blur(15px) saturate(1.35)}
+body.campaign-mode .boss-arena{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 24px 65px rgba(53,54,104,.28),inset 0 1px 0 #fff!important}
+body.campaign-mode .arena-boss{animation:guardianFloat 3s ease-in-out infinite,arcPulseWild 5s ease-in-out infinite}
+
+/* The rest of ARC gets deliberately theatrical entrances and micro-motion. */
+#view.view-enter>*{animation:arcEntranceChaos .82s var(--arc-motion) both}
+#view.view-enter>*:nth-child(2){animation-delay:.06s}
+#view.view-enter>*:nth-child(3){animation-delay:.12s}
+#view.view-enter>*:nth-child(4){animation-delay:.18s}
+#view.view-enter>*:nth-child(5){animation-delay:.24s}
+#view.view-enter>*:nth-child(n+6){animation-delay:.3s}
+.panel,.subject,.stat,.more-link,.flash,.typing-result{animation:arcFloatWild 9s ease-in-out infinite}
+.subject:nth-child(2n),.panel:nth-child(2n),.stat:nth-child(2n){animation-delay:-3.5s}
+.subject:nth-child(3n),.panel:nth-child(3n){animation-delay:-6s}
+.nav{backdrop-filter:blur(28px) saturate(1.8)!important;-webkit-backdrop-filter:blur(28px) saturate(1.8)!important}
+.nav button.active{animation:arcPulseWild 4.5s ease-in-out infinite}
+.brand .logo{animation:arcOrbitGlow 9s ease-in-out infinite;background-size:220% 220%}
+input:focus,textarea:focus,select:focus{transform:scale(1.012);transition:transform .3s var(--arc-motion),box-shadow .3s ease!important}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ body.campaign-mode #view{background-attachment:initial!important}
+}
+@media(max-width:600px){
+ .panel,.subject,.card,.campaign-region,.campaign-next,.shop-item,.inventory-item{backdrop-filter:blur(18px) saturate(1.55)!important;-webkit-backdrop-filter:blur(18px) saturate(1.55)!important}
+ body.campaign-mode .rpg-shell::before{position:absolute}
+}
+
 </style>
 </head>
 <body><div class="app">
-<header><div class="brand"><div class="logo" aria-label="Study notebook"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div><div><strong>ARC STUDY</strong><small>ADAPTIVE RESOURCE CENTER</small></div></div><div class="header-tools"><span class="pill">1.3.0 DEV</span></div></header>
+<header><div class="brand"><div class="logo" aria-label="Study notebook"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div><div><strong>ARC STUDY</strong><small>ADAPTIVE RESOURCE CENTER</small></div></div><div class="header-tools"><span class="pill">1.3.2 EXPERIMENTS</span></div></header>
 <main id="view"></main><footer>ARC Study · Progress saved on this device</footer></div>
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner">
 <button data-tab="Home" class="active"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button><button data-tab="Study"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></span>Study</button><button data-tab="Cards"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 2h12a2 2 0 0 1 2 2v14"/></svg></span>Cards</button><button data-tab="Quiz"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>Quiz</button><button data-tab="Campaign"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></span>Campaign</button><button data-tab="More"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>More</button>
@@ -2159,7 +2324,7 @@ view.innerHTML=`<div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p clas
 <div class="settings-row"><div class="settings-copy"><strong>Campaign music</strong><small>Oliver's original exploration and three-stage battle compositions.</small></div><button class="settings-switch ${campaignMusicEnabled?"on":""}" id="settings-music" role="switch" aria-checked="${campaignMusicEnabled}" aria-label="Toggle Campaign music"><i></i></button></div><div class="settings-row" style="display:block"><div class="settings-copy"><strong>Music volume</strong><small>Adjust the Campaign soundtrack independently from sound effects.</small></div><input class="sound-level" id="music-level" type="range" min="0" max="1" step="0.05" value="${campaignMusicLevel}" aria-label="Music volume"><div class="row"><small class="sub">Subtle</small><small class="sub">Rich</small></div></div><div class="settings-row"><div class="settings-copy"><strong>Sound effects</strong><small>Layered interface sounds with adjustable intensity.</small></div><button class="settings-switch ${soundEnabled?"on":""}" id="settings-sound" role="switch" aria-checked="${soundEnabled}" aria-label="Toggle sound effects"><i></i></button></div><div class="settings-row" style="display:block"><div class="settings-copy"><strong>Sound intensity</strong><small>Adjust the presence of interface sounds.</small></div><input class="sound-level" id="sound-level" type="range" min="0" max="1" step="0.05" value="${soundLevel}" aria-label="Sound intensity"><div class="row"><small class="sub">Subtle</small><small class="sub">Rich</small></div></div></div>
 <div class="panel"><h3>Storage and data</h3><div class="settings-row"><div class="settings-copy"><strong>Study progress</strong><small>Saved locally on this device.</small></div><span class="pill">ON DEVICE</span></div><div class="settings-row"><div class="settings-copy"><strong>Installed content packs</strong><small>Stored offline in this browser.</small></div><button class="action secondary" id="settings-library">View library</button></div></div>
 <div class="panel"><div class="row" style="align-items:center"><div style="min-width:0;flex:1"><h3 style="margin:0 0 5px">Need a refresher?</h3><p class="sub" style="margin:0">Replay the welcome and guided tour at any time.</p></div><button class="action secondary" id="settings-tour">Replay tour</button></div></div>
-<div class="panel"><h3>About</h3><div class="settings-row"><div class="settings-copy"><strong>Study</strong><small>Personal learning space · Version 1.3.0 (Development Build)</small></div><span class="pill">1.3.0 DEV</span></div><p class="sub" style="margin:8px 0 0">Your progress, theme preference, and installed packs are kept using the existing local storage systems.</p></div>`;
+<div class="panel"><h3>About</h3><div class="settings-row"><div class="settings-copy"><strong>Study</strong><small>Personal learning space · Version 1.3.2 EXPERIMENTS (Experimental Build)</small></div><span class="pill">1.3.0 DEV</span></div><p class="sub" style="margin:8px 0 0">Your progress, theme preference, and installed packs are kept using the existing local storage systems.</p></div>`;
 view.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeChoice);playTone("success");render()});
 $("#settings-music").onclick=()=>{window.ARCStudyMusic?.setEnabled(!campaignMusicEnabled);render()};
 $("#music-level").oninput=e=>{window.ARCStudyMusic?.setLevel(e.target.value)};
