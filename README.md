@@ -1,3 +1,35 @@
+# ARC Study 1.3.2 EXPERIMENTS — Liquid Glass Overdrive & Motion Excess
+
+**Branch status:** Experimental side branch; intentionally exploratory, not an official release.
+**Branch parent:** ARC Study 1.3.1 Experimental — Typing Speed & Liquid Glass.
+**Build intent:** Push the visual language much further: substantially more Liquid Glass, a Campaign-wide glass treatment, and deliberately excessive motion throughout the interface.
+
+## Experimental Pass 2 — Glass Overdrive & Motion Excess
+
+### Liquid Glass expansion
+
+- Expanded translucent glass styling across the broader application, including panels, subject rows, cards, stats, navigation, menus, flashcards, typing UI, inventory, equipment, and challenge surfaces.
+- Campaign receives the most substantial treatment: glass HUD/status, questline, map frame, region cards, shop, lore, NPCs, boss encounters, rewards, inventory, and dialogue surfaces.
+- Added layered blur, saturation, reflective highlights, luminous borders, depth shadows, and animated ambient gradients.
+- Campaign's existing illustrated world/map art remains in place beneath the glass treatment.
+- Text-heavy surfaces retain foreground contrast as a deliberate readability safeguard.
+
+### Motion excess
+
+- Added animated entrances, staggered content reveals, floating surfaces, pulsing highlights, moving reflective streaks, animated map atmosphere, floating map pins, and more expressive button/input interactions.
+- Campaign gets additional ambient aura, map shimmer, HUD pulsing, region/shop float, and boss animation layers.
+- Motion is intentionally abundant for this experiment; `prefers-reduced-motion` remains respected.
+- On smaller screens, blur intensity is reduced slightly to limit rendering cost.
+
+### Compatibility and validation
+
+- Continues from the 1.3.1 Experimental build, retaining its Typing Speed activity and separate `arc-typing-records-v1` records.
+- No Campaign reward logic, progression, or save schema changes are intended.
+- Service-worker cache incremented to `arc-study-rpg-v37`.
+- This is a CSS/branding experiment; live rendering, animation performance, text contrast, touch behavior, and full Campaign regression still require Artemis/user testing.
+
+---
+
 # ARC Study 1.3.1 Experimental — Typing Speed & Liquid Glass
 
 **Branch parent:** ARC Study 1.3.0 FINAL BUILD (05C No Credits lineage as supplied by the user).  
