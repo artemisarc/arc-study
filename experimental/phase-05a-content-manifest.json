@@ -1,0 +1,50 @@
+{
+  "pass": "05A",
+  "new_content": {
+    "math": {
+      "lessons": 27,
+      "cards": 108,
+      "quiz": 81
+    },
+    "science": {
+      "lessons": 6,
+      "cards": 24,
+      "quiz": 18
+    },
+    "health": {
+      "lessons": 6,
+      "cards": 24,
+      "quiz": 18
+    },
+    "english": {
+      "lessons": 6,
+      "cards": 24,
+      "quiz": 18
+    }
+  },
+  "totals": {
+    "math": {
+      "lessons": 57,
+      "cards": 145,
+      "quiz": 103
+    },
+    "science": {
+      "lessons": 24,
+      "cards": 65,
+      "quiz": 34
+    },
+    "health": {
+      "lessons": 19,
+      "cards": 53,
+      "quiz": 31
+    },
+    "english": {
+      "lessons": 18,
+      "cards": 47,
+      "quiz": 32
+    }
+  },
+  "total_lessons": 118,
+  "total_cards": 310,
+  "total_quiz_questions": 200
+}

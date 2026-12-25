@@ -1,0 +1,24 @@
+{
+  "pass": "05B",
+  "title": "Guided Onboarding & Product Welcome",
+  "version": "1.3.0 development build",
+  "baseline": "05A Major Content Expansion",
+  "implemented": [
+    "First-run welcome and thank-you introduction with a guided multi-step tour",
+    "Walkthrough of Home, Study, Flashcards, Quiz, More, Content Library, Progress, and Settings",
+    "Persistent onboarding completion and step state in a dedicated local-storage key",
+    "Pause, skip, continue, and replay entry points from Home, More, and Settings",
+    "Distinct synthesized onboarding welcome, transition, and completion sound effects using existing sound settings",
+    "Campaign notification guard prevents delayed Campaign events from rendering outside Campaign or over the tutorial",
+    "Campaign save data, event state, study progress, installed packs, and existing storage keys preserved",
+    "Offline cache incremented to arc-study-rpg-v34"
+  ],
+  "verification": {
+    "html_parse": "passed",
+    "javascript_syntax": "passed",
+    "onboarding_architecture_assertions": "passed",
+    "zip_integrity": "passed",
+    "live_browser_device": "not performed",
+    "artemis": "pending"
+  }
+}

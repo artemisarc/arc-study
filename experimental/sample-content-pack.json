@@ -1,0 +1,45 @@
+{
+  "id": "algebra-foundations",
+  "name": "Algebra Foundations",
+  "version": 1,
+  "description": "A small example pack with a lesson, flashcards, and a quiz.",
+  "subjects": [
+    {
+      "id": "algebra",
+      "name": "Algebra Foundations",
+      "icon": "\u2211",
+      "color": "#e9edfa",
+      "lessons": [
+        {
+          "title": "Variables",
+          "unit": "Foundations",
+          "body": "A variable is a symbol, often a letter, that represents an unknown or changeable value.\n\nExample: In 3x + 2 = 11, x is the variable.",
+          "source": "Example content pack"
+        }
+      ],
+      "cards": [
+        [
+          "What is a variable?",
+          "A symbol representing an unknown or changeable value."
+        ],
+        [
+          "What does 3x mean?",
+          "3 multiplied by x."
+        ]
+      ],
+      "quiz": [
+        [
+          "In 4y + 5 = 17, which symbol is the variable?",
+          [
+            "4",
+            "y",
+            "5",
+            "17"
+          ],
+          1,
+          "The letter y represents the unknown value."
+        ]
+      ]
+    }
+  ]
+}
