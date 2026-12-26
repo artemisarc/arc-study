@@ -1,3 +1,43 @@
+# ARC Study 1.3.4 EXPERIMENTS — Project Wonderland
+
+**Branch status:** Isolated experimental playground. Not an official release and not intended to replace the stable 1.3.0 line.
+**Branch parent:** ARC Study 1.3.3 EXPERIMENTS — Glass Arcade & Sound Overdrive.
+**Build intent:** Radical Campaign reinvention: a playful fantasy-world Atlas, a companion collection feature, and a deliberately different visual identity.
+
+## Experimental Pass 4 — Project Wonderland
+
+### Atlas reinvention
+- Replaced the previous Atlas presentation with a floating-island / portal-world layout, animated starfield, orbit motif, glassy realm cards, and a compact horizontal utility bar.
+- Kept all eight existing Campaign regions, unlock rules, restored states, and destination actions.
+- Added a two-page Known Realms / Outer Realms switch.
+- Retained existing objective text, Campaign entry points, Market, Crucible-related progression access, inventory, Codex, and save-slot access.
+
+### The Menagerie — experimental pets
+- Added six collectible companions: Miso, Sprout, Orbit, Puddle, Cinder, and Beep.
+- Added adoption, companion selection, a companion detail/collection screen, and a simple play/bond interaction.
+- Adoption costs Embers; the starter companion is free.
+- Companion ownership and bond data use a separate local key (`arc-wonder-pets-v1`) and do not alter the established Campaign save schema.
+- This is a playful collection prototype, not a balanced progression system.
+
+### Music removed
+- Removed the three original Campaign music MP3 assets from this experimental package.
+- Removed music playback and music asset precaching from the service worker.
+- Kept synthesized interface sound effects (Web Audio) intact.
+- Existing music-control API calls are safely stubbed so other UI code does not break.
+
+### Compatibility and safety
+- Continues from the supplied 1.3.3 EXPERIMENTS build.
+- Existing study content, Typing Speed activity, Campaign region definitions, encounters, progression rules, and save schema are retained.
+- Experimental companion data is isolated from Campaign save slots.
+- Service-worker cache incremented to `arc-study-rpg-v39`.
+- The stable 1.3.0 release is not modified. Do not merge this branch without review.
+
+### Validation status
+- Static JavaScript syntax, HTML parsing, CSS balance, JSON manifests, and ZIP integrity are checked during packaging.
+- No live browser/device playthrough or Artemis verification is claimed.
+
+---
+
 # ARC Study 1.3.3 EXPERIMENTS — Campaign: Glass Arcade & Sound Overdrive
 
 **Branch status:** Experimental side branch; intentionally radical, unstable, and not an official release.
