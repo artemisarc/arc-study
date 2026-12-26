@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="ARC Study">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>ARC Study 1.3.2 EXPERIMENTS — Adaptive Resource Center</title>
+<title>ARC Study 1.3.3 EXPERIMENTS — Adaptive Resource Center</title>
 <style>
 :root{--bg:#f7f7f5;--card:#fff;--ink:#202329;--muted:#777d87;--line:#e8e8e4;--accent:#344b70;--soft:#edf1f6;--green:#287b58;--red:#b54e4e;--shadow:0 8px 28px rgba(24,35,50,.055)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -1389,7 +1389,7 @@ h1,h2,h3,strong{letter-spacing:-.025em}
 
 
 /* ================================================================
-   ARC STUDY 1.3.2 EXPERIMENTS — GLASS OVERDRIVE / MOTION EXCESS
+   ARC STUDY 1.3.3 EXPERIMENTS — GLASS OVERDRIVE / MOTION EXCESS
    Deliberately extravagant visual experiment. Text surfaces retain
    contrast; reduced-motion preferences remain respected.
    ================================================================ */
@@ -1551,10 +1551,183 @@ input:focus,textarea:focus,select:focus{transform:scale(1.012);transition:transf
  body.campaign-mode .rpg-shell::before{position:absolute}
 }
 
+
+
+/* ========================================================================
+   ARC STUDY 1.3.3 EXPERIMENTS — CAMPAIGN: GLASS ARCADE OVERHAUL
+   Deliberately radical visual experiment. Existing gameplay markup and
+   interaction IDs remain intact; this layer replaces the old Campaign skin.
+   ======================================================================== */
+:root{--arc-xglass:rgba(255,255,255,.105);--arc-xglass-hi:rgba(255,255,255,.21);--arc-xstroke:rgba(205,220,255,.36);--arc-xink:#f5f7ff;--arc-xmuted:#bdc9e4;--arc-xviolet:#a993ff;--arc-xcyan:#7de7f1;--arc-xpink:#ff9cce;--arc-xgold:#ffd78d}
+@keyframes arc133Prism{0%,100%{background-position:0% 50%;filter:hue-rotate(0deg)}50%{background-position:100% 50%;filter:hue-rotate(18deg)}}
+@keyframes arc133Hover{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(1.2deg)}}
+@keyframes arc133Sweep{0%{transform:translateX(-140%) rotate(18deg)}100%{transform:translateX(240%) rotate(18deg)}}
+@keyframes arc133Orbit{0%{transform:rotate(0) scale(.96);opacity:.45}50%{transform:rotate(180deg) scale(1.06);opacity:.9}100%{transform:rotate(360deg) scale(.96);opacity:.45}}
+@keyframes arc133Pop{0%{opacity:0;transform:translateY(24px) scale(.88);filter:blur(12px)}70%{opacity:1;transform:translateY(-4px) scale(1.015);filter:blur(0)}100%{transform:none}}
+@keyframes arc133Glow{0%,100%{box-shadow:0 0 0 1px #ffffff18,0 12px 34px #05091655,0 0 22px #8c82ff16,inset 0 1px 0 #ffffff55}50%{box-shadow:0 0 0 1px #a7f5ff66,0 18px 48px #05091677,0 0 38px #b78cff55,inset 0 1px 0 #ffffffbb}}
+@keyframes arc133MapPulse{0%,100%{filter:saturate(1.05) brightness(1)}50%{filter:saturate(1.38) brightness(1.12)}}
+@keyframes arc133Badge{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+@keyframes arc133Scan{0%{background-position:0 -160%}100%{background-position:0 160%}}
+
+/* Kill the legacy parchment/light surfaces at every Campaign level. */
+body.campaign-mode,body.campaign-mode .app,body.campaign-mode #view,
+body.campaign-mode .rpg-shell,body.campaign-mode .atlas-shell{
+  background-color:#070b18!important;color:var(--arc-xink)!important;
+}
+body.campaign-mode #view{
+  background:
+    radial-gradient(ellipse at 14% 8%,rgba(89,103,220,.27),transparent 38%),
+    radial-gradient(ellipse at 88% 18%,rgba(27,193,208,.18),transparent 34%),
+    radial-gradient(ellipse at 50% 110%,rgba(194,73,155,.20),transparent 46%),
+    linear-gradient(145deg,#090e20 0%,#10152d 46%,#080c1a 100%)!important;
+  background-attachment:fixed!important;
+}
+body.campaign-mode #view:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(#c9d8ff 1px,transparent 1px);background-size:29px 29px;mask-image:linear-gradient(180deg,#000,transparent 90%)}
+body.campaign-mode .app{background:transparent!important}
+body.campaign-mode .rpg-shell{position:relative;isolation:isolate;max-width:1460px!important;width:100%;padding:0 clamp(12px,2vw,28px) 28px!important;color:var(--arc-xink)!important}
+body.campaign-mode .rpg-shell:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:34px;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#a5b4fc0d,transparent 58%);}
+body.campaign-mode .rpg-shell :is(h1,h2,h3,h4,b,strong){color:#f8f8ff}
+body.campaign-mode .rpg-shell :is(p,small,.rpg-muted,.rpg-location-bottom){color:var(--arc-xmuted)}
+body.campaign-mode .rpg-shell :is(.rpg-kicker,.atlas-page-heading>div:first-child>span,.atlas-map-topline){color:#b9c7ec!important}
+body.campaign-mode .rpg-shell :is(.rpg-back,.rpg-exit,.rpg-profile,.rpg-primary,.rpg-secondary,.rpg-feature-button,.atlas-page-arrow,.atlas-service-card,.rpg-dialogue-choice,.rpg-boss-button,.shop-item button,.boss-option){
+  color:#f7f8ff!important;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.065) 52%,rgba(153,166,255,.13))!important;
+  border:1px solid var(--arc-xstroke)!important;border-radius:14px!important;
+  box-shadow:0 8px 22px #02061655,inset 0 1px 0 #ffffff55,inset 0 -1px 0 #ffffff12!important;
+  backdrop-filter:blur(28px) saturate(2)!important;-webkit-backdrop-filter:blur(28px) saturate(2)!important;
+}
+body.campaign-mode .rpg-shell :is(button,select,input,textarea){transition:transform .24s cubic-bezier(.2,.9,.2,1.25),filter .24s ease,box-shadow .24s ease,border-color .24s ease!important}
+body.campaign-mode .rpg-shell button:not(:disabled):hover{transform:translateY(-3px) scale(1.018);filter:brightness(1.18) saturate(1.18);box-shadow:0 14px 32px #05081788,0 0 0 1px #a9d9ff66,inset 0 1px 0 #ffffff88!important}
+body.campaign-mode .rpg-shell button:not(:disabled):active{transform:translateY(1px) scale(.965)!important;filter:brightness(1.25)}
+body.campaign-mode .rpg-shell :is(.rpg-status,.rpg-questline,.rpg-section-head,.npc-card,.boss-card,.reward-card,.rpg-challenge,.inventory-hero,.inventory-item,.challenge-row,.weapon-item,.consumable-card,.rpg-shop-hero,.shop-item,.lore-card,.crucible-card,.crucible-hero,.dialogue-box,.boss-question-card,.boss-feedback,.atlas-objective-card,.atlas-progress-panel,.atlas-map-frame,.atlas-map-legend,.atlas-service-card,.random-encounter-card,.campaign-event-card,.avatar-editor-panel){
+  color:var(--arc-xink)!important;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.065) 48%,rgba(116,135,255,.11))!important;
+  border:1px solid rgba(218,231,255,.38)!important;border-radius:22px!important;
+  box-shadow:0 16px 42px #02061666,0 0 26px #8b8bff12,inset 0 1px 0 #ffffff75,inset 0 -1px 0 #ffffff12!important;
+  backdrop-filter:blur(30px) saturate(1.9)!important;-webkit-backdrop-filter:blur(30px) saturate(1.9)!important;
+  animation:arc133Glow 8s ease-in-out infinite;
+}
+body.campaign-mode .rpg-shell :is(.rpg-status,.rpg-questline,.atlas-progress-panel,.atlas-objective-card){position:relative;overflow:hidden}
+body.campaign-mode .rpg-shell :is(.rpg-status,.rpg-questline,.atlas-progress-panel,.atlas-objective-card):after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:38%;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff24,transparent);transform:translateX(-140%) rotate(18deg);animation:arc133Sweep 8s ease-in-out infinite}
+body.campaign-mode .rpg-shell :is(.rpg-status small,.rpg-questline p,.rpg-shop-hero p,.shop-item p,.lore-card p,.crucible-card p,.crucible-hero p,.npc-copy p,.boss-card p,.reward-card small,.rpg-challenge small,.dialogue-box p,.inventory-hero p,.challenge-row small,.consumable-card small,.random-encounter-card p){color:#d4def4!important}
+body.campaign-mode .rpg-shell :is(.rpg-status strong,.rpg-questline strong,.atlas-objective-card h3,.rpg-section-head h2,.shop-item h3,.lore-card h3,.crucible-card h3,.npc-copy h3,.boss-card h3,.dialogue-person b,.inventory-item b,.challenge-row b){color:#fff!important}
+body.campaign-mode .rpg-shell :is(.rpg-kicker,.shop-price,.boss-state,.boss-question-top,.dialogue-mark){color:#ffe0a1!important}
+body.campaign-mode .rpg-shell :is(input,textarea,select){background:rgba(11,17,37,.72)!important;color:#f8faff!important;border:1px solid #aebcf477!important;border-radius:13px!important;box-shadow:inset 0 2px 12px #0005,0 0 0 1px #ffffff0c!important}
+body.campaign-mode .rpg-shell :is(input,textarea,select)::placeholder{color:#aab8d6!important}
+body.campaign-mode .rpg-shell button:disabled{opacity:.46!important;filter:grayscale(.35)}
+body.campaign-mode .rpg-shell :is(button,select,input,textarea):focus-visible{outline:3px solid #8eeeff!important;outline-offset:4px}
+
+/* The Atlas becomes a landscape game dashboard instead of a tall document. */
+body.campaign-mode .atlas-shell{max-width:1540px!important;min-height:calc(100dvh - env(safe-area-inset-top) - 12px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;gap:clamp(8px,1.2vw,15px);padding-bottom:14px!important}
+body.campaign-mode .atlas-top{grid-row:1;margin:0;padding:calc(env(safe-area-inset-top) + 7px) 2px 2px!important}
+body.campaign-mode .atlas-progress-panel{grid-row:2;margin:0!important;padding:10px 16px!important;min-height:62px}
+body.campaign-mode .atlas-heading{grid-row:3;margin:0!important;padding:4px 3px!important;display:flex;justify-content:space-between}
+body.campaign-mode .atlas-heading h1{font-size:clamp(25px,3.5vw,43px)!important;line-height:1.0!important;margin:4px 0!important}
+body.campaign-mode .atlas-heading p{margin:4px 0 0!important;color:#bfcdf0!important}
+body.campaign-mode .atlas-compass{animation:arc133Orbit 13s linear infinite;border-color:#a8e9ff77;background:radial-gradient(circle,#a8e9ff25,transparent 70%);box-shadow:0 0 32px #75e5ff33}
+body.campaign-mode .atlas-map-frame{grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,245px);grid-template-rows:auto auto minmax(300px,1fr) auto;gap:8px 14px;min-height:0;padding:clamp(10px,1.4vw,18px)!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(42,54,94,.52),rgba(11,18,39,.74))!important;}
+body.campaign-mode .atlas-map-topline{grid-column:1/-1;grid-row:1;padding:0 3px 2px!important}
+body.campaign-mode .atlas-page-heading{grid-column:1;grid-row:2;padding:0 3px 4px!important;align-items:center}
+body.campaign-mode .atlas-page-heading h2{font-size:clamp(17px,2vw,24px)!important;margin-top:2px!important}
+body.campaign-mode .atlas-map-viewport{grid-column:1;grid-row:3/5;height:clamp(330px,49dvh,580px)!important;min-height:330px!important;max-height:580px;position:relative!important;border:1px solid #d7edff77!important;border-radius:22px!important;background:linear-gradient(145deg,#152b43,#182c4d)!important;box-shadow:0 20px 50px #02061588,inset 0 1px 0 #ffffff66,0 0 35px #75cfff22!important;animation:arc133MapPulse 9s ease-in-out infinite}
+body.campaign-mode .atlas-world-map{height:100%!important;min-height:0!important;width:100%!important;}
+body.campaign-mode .atlas-world-map:before{opacity:.25!important}
+body.campaign-mode .atlas-world-map .map-illustration{opacity:.48!important}
+body.campaign-mode .atlas-page-card-overlay{inset:4% 4% 5%!important;gap:clamp(7px,1vw,14px)!important}
+body.campaign-mode .atlas-destination-card{border:1px solid #ffffff8c!important;border-radius:17px!important;background:linear-gradient(140deg,rgba(10,20,43,.78),rgba(35,46,86,.54),rgba(94,83,160,.26))!important;box-shadow:0 12px 28px #02071877,inset 0 1px 0 #ffffff88!important;backdrop-filter:blur(20px) saturate(2.2)!important;-webkit-backdrop-filter:blur(20px) saturate(2.2)!important;animation:arc133Hover 6s ease-in-out infinite}
+body.campaign-mode .atlas-destination-card:nth-child(2){animation-delay:-1.5s}body.campaign-mode .atlas-destination-card:nth-child(3){animation-delay:-3s}body.campaign-mode .atlas-destination-card:nth-child(4){animation-delay:-4.5s}
+body.campaign-mode .atlas-card-art{box-shadow:0 0 0 4px #ffffff17,0 8px 22px #0008,0 0 24px var(--atlas-accent)!important;border-color:#ffffffaa!important;animation:arc133Badge 5s ease-in-out infinite}
+body.campaign-mode .atlas-card-copy strong{font-size:clamp(13px,1.6vw,21px)!important}
+body.campaign-mode .atlas-card-copy small{color:#dbe6ff!important}
+body.campaign-mode .atlas-card-subject{color:#c9d8ff!important}
+body.campaign-mode .atlas-card-status{color:#9df5d4!important}
+body.campaign-mode .atlas-service-destinations{grid-column:2;grid-row:2/4;display:flex!important;flex-direction:column;gap:12px!important;margin:0!important;align-self:stretch}
+body.campaign-mode .atlas-service-card{min-height:86px!important;padding:13px!important;gap:12px!important;border-radius:18px!important;background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.055),rgba(140,115,255,.14))!important}
+body.campaign-mode .atlas-service-card .service-icon{width:43px!important;height:43px!important;flex-basis:43px!important;border-radius:14px!important;background:linear-gradient(145deg,#9d8cff,#39bccc)!important;box-shadow:0 5px 18px #070d24aa,0 0 18px #9b8cff55!important}
+body.campaign-mode .atlas-service-card b{font-size:12px!important;color:#fff!important}
+body.campaign-mode .atlas-service-card small{font-size:9px!important;color:#c6d2ee!important}
+body.campaign-mode .atlas-page-nav{grid-column:2;grid-row:4;align-self:center;padding:8px 2px!important}
+body.campaign-mode .atlas-page-arrow{padding:9px 11px!important;font-size:17px!important}
+body.campaign-mode .atlas-map-legend{grid-column:2;grid-row:5;display:flex;align-content:center;align-items:flex-start;gap:8px 12px;padding:8px 5px!important;background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important}
+body.campaign-mode .atlas-map-legend small{width:100%;margin:0!important;color:#aebfe1!important}
+body.campaign-mode .atlas-objective-card{grid-row:5;margin:0!important;min-height:74px;padding:12px 16px!important;border-radius:20px!important}
+body.campaign-mode .atlas-objective-icon{background:linear-gradient(145deg,#9d8cff,#3bc4d0)!important;color:#fff!important;box-shadow:0 0 24px #8d8cff66!important;animation:arc133Badge 4s ease-in-out infinite}
+body.campaign-mode .atlas-footer-note{grid-row:6;padding:0!important;color:#9cadd1!important}
+body.campaign-mode .atlas-footer-note span{color:#9ceeff!important}
+
+/* Rebalance other Campaign screens into compact game HUD layouts. */
+body.campaign-mode .rpg-top{gap:10px}
+body.campaign-mode .rpg-location-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.campaign-mode .location-columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:14px;align-items:start}
+body.campaign-mode .location-main,body.campaign-mode .location-side{min-width:0}
+body.campaign-mode .location-art{border:1px solid #ffffff66!important;border-radius:24px!important;box-shadow:0 20px 45px #02061677,0 0 30px #8b8bff22!important}
+body.campaign-mode .npc-card,body.campaign-mode .boss-card{padding:clamp(12px,1.6vw,20px)!important}
+body.campaign-mode .npc-portrait{filter:drop-shadow(0 8px 16px #0006)}
+body.campaign-mode .boss-arena{background:radial-gradient(ellipse at 50% 36%,#9d8cff55,transparent 42%),radial-gradient(circle at 85% 85%,#39c7d033,transparent 40%),linear-gradient(145deg,#182446,#080f24)!important;border:1px solid #d9eaff66!important;border-radius:28px!important;box-shadow:0 24px 70px #0009,inset 0 1px 0 #ffffff66,0 0 45px #7f7dff22!important}
+body.campaign-mode .boss-question-card{background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07))!important;color:#fff!important;border:1px solid #d6e4ff66!important;border-radius:22px!important}
+body.campaign-mode .boss-question-card h2{color:#fff!important}
+body.campaign-mode .boss-option{background:linear-gradient(135deg,#ffffff1c,#ffffff09)!important;color:#f7f8ff!important;border:1px solid #b6c7e977!important}
+body.campaign-mode .boss-feedback{background:rgba(16,28,55,.86)!important;color:#f8faff!important}
+body.campaign-mode .arena-boss{filter:drop-shadow(0 14px 26px #0008);animation:guardianFloat 2.2s ease-in-out infinite,arc133Orbit 18s linear infinite}
+body.campaign-mode .inventory-hero{display:flex;align-items:center;gap:18px;padding:16px!important}
+body.campaign-mode .inventory-avatar{flex:0 0 auto}
+body.campaign-mode .consumable-inventory,body.campaign-mode .inventory-item-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+body.campaign-mode .weapon-inventory{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px}
+body.campaign-mode .challenge-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px!important;margin:8px 0}
+body.campaign-mode .shop-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
+body.campaign-mode .shop-item-art{background:linear-gradient(145deg,#ffffff20,#ffffff08),radial-gradient(circle,#a9a1ff55,transparent 70%)!important;border:1px solid #ffffff3d}
+body.campaign-mode .dialogue-overlay,body.campaign-mode .random-encounter-overlay{background:#05091acc!important;backdrop-filter:blur(24px) saturate(1.8)!important;-webkit-backdrop-filter:blur(24px) saturate(1.8)!important}
+body.campaign-mode .dialogue-box{background:linear-gradient(145deg,rgba(38,49,91,.88),rgba(13,21,47,.9),rgba(88,64,133,.55))!important;border:1px solid #d8e6ff88!important;border-radius:26px!important;color:#fff!important;box-shadow:0 30px 100px #000b,0 0 45px #8b8cff33,inset 0 1px 0 #ffffff77!important}
+body.campaign-mode .dialogue-box p{color:#edf2ff!important}
+body.campaign-mode .dialogue-person small{color:#9ceeff!important}
+body.campaign-mode .dialogue-person b{color:#fff!important}
+body.campaign-mode .victory-screen{animation:arc133Pop .7s cubic-bezier(.2,.9,.2,1.2) both}
+body.campaign-mode .victory-reward{background:linear-gradient(145deg,#ffffff20,#ffffff09)!important;color:#fff!important;border:1px solid #fff8!important}
+body.campaign-mode .random-encounter-card,body.campaign-mode .campaign-event-card{background:linear-gradient(145deg,rgba(44,54,103,.94),rgba(12,20,45,.96))!important;color:#fff!important;border:1px solid #e4eaff88!important;border-radius:28px!important}
+body.campaign-mode .random-encounter-card p,body.campaign-mode .campaign-event-card p{color:#e4ebff!important}
+body.campaign-mode .random-encounter-card h2,body.campaign-mode .campaign-event-card h2{color:#fff!important}
+body.campaign-mode .rpg-shell>*{animation:arc133Pop .52s cubic-bezier(.2,.9,.2,1.2) both}
+body.campaign-mode .rpg-shell>*:nth-child(2){animation-delay:.035s}body.campaign-mode .rpg-shell>*:nth-child(3){animation-delay:.07s}body.campaign-mode .rpg-shell>*:nth-child(4){animation-delay:.105s}body.campaign-mode .rpg-shell>*:nth-child(n+5){animation-delay:.14s}
+body.campaign-mode .rpg-shell :is(.rpg-status,.rpg-questline,.npc-card,.boss-card,.reward-card,.rpg-challenge,.shop-item,.inventory-item,.challenge-row,.weapon-item,.consumable-card,.atlas-service-card){animation:arc133Glow 7s ease-in-out infinite,arc133Hover 8s ease-in-out infinite}
+body.campaign-mode .rpg-shell :is(.rpg-status,.rpg-questline,.npc-card,.boss-card,.reward-card,.rpg-challenge,.shop-item,.inventory-item,.challenge-row,.weapon-item,.consumable-card,.atlas-service-card):nth-child(2n){animation-delay:-2.7s}
+body.campaign-mode .atlas-destination-card:hover,body.campaign-mode .atlas-service-card:hover{filter:brightness(1.25) saturate(1.3)}
+body.campaign-mode .atlas-map-viewport:after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:linear-gradient(180deg,transparent 0%,#ffffff08 48%,transparent 54%);background-size:100% 220%;animation:arc133Scan 9s linear infinite}
+
+@media(min-width:1000px) and (min-height:650px){body.campaign-mode .atlas-shell{grid-template-rows:auto auto auto minmax(420px,1fr) auto auto}body.campaign-mode .atlas-map-viewport{height:clamp(390px,50dvh,590px)!important}}
+@media(max-width:760px){
+ body.campaign-mode .atlas-shell{display:block!important;min-height:0!important;padding-left:10px!important;padding-right:10px!important}
+ body.campaign-mode .atlas-top{padding-top:calc(env(safe-area-inset-top) + 8px)!important;flex-wrap:wrap}
+ body.campaign-mode .atlas-progress-panel{margin:8px 0!important;gap:8px;padding:9px!important}
+ body.campaign-mode .atlas-heading{padding:10px 2px!important}
+ body.campaign-mode .atlas-heading h1{font-size:clamp(25px,7vw,36px)!important}
+ body.campaign-mode .atlas-map-frame{display:flex!important;flex-direction:column;gap:8px!important;padding:9px!important}
+ body.campaign-mode .atlas-map-viewport{width:100%;height:clamp(360px,52dvh,470px)!important;min-height:360px!important;max-height:470px!important}
+ body.campaign-mode .atlas-page-heading{padding:3px 2px 6px!important}
+ body.campaign-mode .atlas-page-card-overlay{inset:3.5% 3% 4%!important;gap:8px!important}
+ body.campaign-mode .atlas-destination-card{grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:1fr auto!important;gap:5px 8px!important;padding:8px!important;border-radius:13px!important}
+ body.campaign-mode .atlas-card-art{width:31px!important;height:31px!important;border-radius:9px!important;font-size:16px!important}
+ body.campaign-mode .atlas-card-copy{gap:3px!important}
+ body.campaign-mode .atlas-card-copy strong{font-size:clamp(11px,3.1vw,15px)!important}
+ body.campaign-mode .atlas-card-copy small{font-size:6.5px!important}
+ body.campaign-mode .atlas-card-subject{font-size:6px!important}
+ body.campaign-mode .atlas-card-status{font-size:6px!important}
+ body.campaign-mode .atlas-card-chevron{right:7px!important;bottom:5px!important;font-size:12px!important}
+ body.campaign-mode .atlas-service-destinations{display:grid!important;grid-template-columns:1fr 1fr;flex-direction:row;gap:8px!important;margin:3px 0!important}
+ body.campaign-mode .atlas-service-card{min-height:65px!important;padding:8px!important;gap:7px!important}
+ body.campaign-mode .atlas-service-card .service-icon{width:31px!important;height:31px!important;flex-basis:31px!important;font-size:16px!important}
+ body.campaign-mode .atlas-service-card b{font-size:9px!important}
+ body.campaign-mode .atlas-service-card small{font-size:7px!important}
+ body.campaign-mode .atlas-page-nav{padding:4px 0!important}
+ body.campaign-mode .atlas-map-legend{gap:7px 10px!important}
+ body.campaign-mode .atlas-objective-card{margin:10px 0 0!important}
+ body.campaign-mode .location-columns{grid-template-columns:1fr!important}
+ body.campaign-mode .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){body.campaign-mode .atlas-actions .rpg-exit{font-size:7px!important;padding:7px 8px!important}body.campaign-mode .atlas-map-viewport{height:390px!important;min-height:390px!important}.atlas-destination-card{backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}}
+@media(prefers-reduced-motion:reduce){body.campaign-mode .rpg-shell>*,body.campaign-mode .rpg-shell :is(*, *:before,*:after){animation:none!important;transition:none!important}body.campaign-mode .atlas-compass,body.campaign-mode .atlas-destination-card,body.campaign-mode .atlas-card-art{animation:none!important}}
+
 </style>
 </head>
 <body><div class="app">
-<header><div class="brand"><div class="logo" aria-label="Study notebook"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div><div><strong>ARC STUDY</strong><small>ADAPTIVE RESOURCE CENTER</small></div></div><div class="header-tools"><span class="pill">1.3.2 EXPERIMENTS</span></div></header>
+<header><div class="brand"><div class="logo" aria-label="Study notebook"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></div><div><strong>ARC STUDY</strong><small>ADAPTIVE RESOURCE CENTER</small></div></div><div class="header-tools"><span class="pill">1.3.3 EXPERIMENTS</span></div></header>
 <main id="view"></main><footer>ARC Study · Progress saved on this device</footer></div>
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner">
 <button data-tab="Home" class="active"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button><button data-tab="Study"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg></span>Study</button><button data-tab="Cards"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="14" height="16" rx="2"/><path d="M8 2h12a2 2 0 0 1 2 2v14"/></svg></span>Cards</button><button data-tab="Quiz"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span>Quiz</button><button data-tab="Campaign"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></span>Campaign</button><button data-tab="More"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>More</button>
@@ -1682,6 +1855,18 @@ function playTone(kind="tap"){
       encounter:{notes:[{f:680,to:980,d:.24,w:"sine",g:.3},{f:920,to:1380,d:.28,w:"triangle",g:.22,delay:.07},{f:1240,to:1550,d:.32,w:"sine",g:.16,delay:.15}]},
       tourWelcome:{notes:[{f:523,to:659,d:.22,w:"sine",g:.25},{f:784,to:988,d:.24,w:"triangle",g:.20,delay:.10},{f:1047,to:1318,d:.30,w:"sine",g:.16,delay:.20}]},
       tourStep:{notes:[{f:620,to:740,d:.11,w:"sine",g:.18},{f:930,to:1110,d:.13,w:"triangle",g:.12,delay:.055}]},
+      glassTap:{notes:[{f:1180,to:820,d:.075,w:"sine",g:.16},{f:1760,to:1420,d:.11,w:"triangle",g:.10,delay:.018},{f:2460,to:1900,d:.075,w:"sine",g:.045,delay:.035}]},
+      hover:{notes:[{f:920,to:1080,d:.035,w:"sine",g:.035}]},
+      select:{notes:[{f:680,to:840,d:.055,w:"triangle",g:.12},{f:1260,to:1540,d:.07,w:"sine",g:.07,delay:.035}]},
+      open:{notes:[{f:320,to:620,d:.16,w:"sine",g:.15},{f:760,to:1180,d:.20,w:"triangle",g:.12,delay:.055},{f:1500,to:2100,d:.13,w:"sine",g:.05,delay:.12}]},
+      close:{notes:[{f:980,to:540,d:.13,w:"triangle",g:.13},{f:430,to:230,d:.17,w:"sine",g:.10,delay:.035}]},
+      equip:{notes:[{f:240,to:420,d:.08,w:"triangle",g:.13},{f:660,to:880,d:.12,w:"sine",g:.15,delay:.06},{f:1320,to:1760,d:.10,w:"triangle",g:.08,delay:.12}]},
+      tick:{notes:[{f:1480,to:1180,d:.025,w:"square",g:.045}]},
+      page:{notes:[{f:540,to:390,d:.10,w:"triangle",g:.11},{f:820,to:1160,d:.14,w:"sine",g:.10,delay:.055}]},
+      loot:{notes:[{f:620,to:920,d:.12,w:"sine",g:.16},{f:1040,to:1390,d:.16,w:"triangle",g:.14,delay:.07},{f:1560,to:1980,d:.22,w:"sine",g:.10,delay:.14}]},
+      quest:{notes:[{f:390,to:520,d:.14,w:"triangle",g:.13},{f:780,to:1040,d:.18,w:"sine",g:.14,delay:.09},{f:1170,to:1560,d:.20,w:"triangle",g:.10,delay:.18}]},
+      toggle:{notes:[{f:420,to:720,d:.065,w:"sine",g:.11},{f:900,to:680,d:.07,w:"triangle",g:.07,delay:.045}]},
+      scroll:{notes:[{f:760,to:620,d:.045,w:"sine",g:.045}]},
       tourComplete:{notes:[{f:523,to:659,d:.20,w:"sine",g:.24},{f:659,to:784,d:.22,w:"triangle",g:.20,delay:.10},{f:784,to:1047,d:.26,w:"sine",g:.19,delay:.20},{f:1047,to:1568,d:.34,w:"triangle",g:.14,delay:.31}]}
     };
     const p=presets[kind]||presets.tap;
@@ -1695,6 +1880,34 @@ function playTone(kind="tap"){
     });
   }catch(e){}
 }
+
+// ARC 1.3.3 EXPERIMENTS: overdriven micro-interaction sound layer.
+// All sounds still obey the existing global sound toggle and intensity control.
+let arcSfxHoverAt=0,arcSfxScrollAt=0,arcSfxInputAt=0;
+document.addEventListener("pointerover",e=>{
+  if(!document.body.classList.contains("campaign-mode"))return;
+  const target=e.target.closest("button,[role=button],select,input[type=checkbox],input[type=radio],.atlas-destination-card,.atlas-page-arrow");
+  if(!target||target.disabled)return;
+  const now=performance.now();if(now-arcSfxHoverAt<105)return;arcSfxHoverAt=now;playTone("hover");
+},{passive:true});
+document.addEventListener("pointerdown",e=>{
+  if(!document.body.classList.contains("campaign-mode"))return;
+  const target=e.target.closest("button,[role=button],select,input[type=checkbox],input[type=radio],.atlas-destination-card,.atlas-page-arrow");
+  if(!target||target.disabled)return;
+  const kind=target.matches("select,input[type=checkbox],input[type=radio]")?"toggle":target.matches(".atlas-page-arrow")?"page":target.matches("[data-buy],[data-equip],[data-weapon-equip]")?"loot":"glassTap";
+  playTone(kind);
+},{capture:true,passive:true});
+document.addEventListener("change",e=>{
+  if(document.body.classList.contains("campaign-mode")&&e.target.matches("select,input[type=checkbox],input[type=radio]"))playTone("toggle");
+},{passive:true});
+document.addEventListener("input",e=>{
+  if(!document.body.classList.contains("campaign-mode")||!e.target.matches("input,textarea"))return;
+  const now=performance.now();if(now-arcSfxInputAt<75)return;arcSfxInputAt=now;playTone("tick");
+},{passive:true});
+document.addEventListener("scroll",()=>{
+  if(!document.body.classList.contains("campaign-mode"))return;
+  const now=performance.now();if(now-arcSfxScrollAt<190)return;arcSfxScrollAt=now;playTone("scroll");
+},{capture:true,passive:true});
 
 // ARC 05B: first-run product onboarding. Its state is intentionally independent
 // of Campaign save slots, Campaign event flags, and study-progress storage.
@@ -2324,7 +2537,7 @@ view.innerHTML=`<div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p clas
 <div class="settings-row"><div class="settings-copy"><strong>Campaign music</strong><small>Oliver's original exploration and three-stage battle compositions.</small></div><button class="settings-switch ${campaignMusicEnabled?"on":""}" id="settings-music" role="switch" aria-checked="${campaignMusicEnabled}" aria-label="Toggle Campaign music"><i></i></button></div><div class="settings-row" style="display:block"><div class="settings-copy"><strong>Music volume</strong><small>Adjust the Campaign soundtrack independently from sound effects.</small></div><input class="sound-level" id="music-level" type="range" min="0" max="1" step="0.05" value="${campaignMusicLevel}" aria-label="Music volume"><div class="row"><small class="sub">Subtle</small><small class="sub">Rich</small></div></div><div class="settings-row"><div class="settings-copy"><strong>Sound effects</strong><small>Layered interface sounds with adjustable intensity.</small></div><button class="settings-switch ${soundEnabled?"on":""}" id="settings-sound" role="switch" aria-checked="${soundEnabled}" aria-label="Toggle sound effects"><i></i></button></div><div class="settings-row" style="display:block"><div class="settings-copy"><strong>Sound intensity</strong><small>Adjust the presence of interface sounds.</small></div><input class="sound-level" id="sound-level" type="range" min="0" max="1" step="0.05" value="${soundLevel}" aria-label="Sound intensity"><div class="row"><small class="sub">Subtle</small><small class="sub">Rich</small></div></div></div>
 <div class="panel"><h3>Storage and data</h3><div class="settings-row"><div class="settings-copy"><strong>Study progress</strong><small>Saved locally on this device.</small></div><span class="pill">ON DEVICE</span></div><div class="settings-row"><div class="settings-copy"><strong>Installed content packs</strong><small>Stored offline in this browser.</small></div><button class="action secondary" id="settings-library">View library</button></div></div>
 <div class="panel"><div class="row" style="align-items:center"><div style="min-width:0;flex:1"><h3 style="margin:0 0 5px">Need a refresher?</h3><p class="sub" style="margin:0">Replay the welcome and guided tour at any time.</p></div><button class="action secondary" id="settings-tour">Replay tour</button></div></div>
-<div class="panel"><h3>About</h3><div class="settings-row"><div class="settings-copy"><strong>Study</strong><small>Personal learning space · Version 1.3.2 EXPERIMENTS (Experimental Build)</small></div><span class="pill">1.3.0 DEV</span></div><p class="sub" style="margin:8px 0 0">Your progress, theme preference, and installed packs are kept using the existing local storage systems.</p></div>`;
+<div class="panel"><h3>About</h3><div class="settings-row"><div class="settings-copy"><strong>Study</strong><small>Personal learning space · Version 1.3.3 EXPERIMENTS (Experimental Build)</small></div><span class="pill">1.3.0 DEV</span></div><p class="sub" style="margin:8px 0 0">Your progress, theme preference, and installed packs are kept using the existing local storage systems.</p></div>`;
 view.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeChoice);playTone("success");render()});
 $("#settings-music").onclick=()=>{window.ARCStudyMusic?.setEnabled(!campaignMusicEnabled);render()};
 $("#music-level").oninput=e=>{window.ARCStudyMusic?.setLevel(e.target.value)};
