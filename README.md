@@ -1,3 +1,41 @@
+# ARC Study 1.3.3 EXPERIMENTS — Campaign: Glass Arcade & Sound Overdrive
+
+**Branch status:** Experimental side branch; intentionally radical, unstable, and not an official release.
+**Branch parent:** ARC Study 1.3.2 EXPERIMENTS — Glass Overdrive & Motion Excess.
+**Build intent:** Push the Liquid Glass treatment further, add synthesized sound effects to tiny interactions, and radically rework Campaign into a compact, horizontal, game-like interface.
+
+## Experimental Pass 3 — Glass Arcade & Sound Effect Overdrive
+
+### Liquid Glass overdrive
+- Replaced the previous Campaign visual skin with a dark, luminous arcade-fantasy treatment: layered translucent surfaces, stronger blur/saturation, reflective highlights, neon accents, depth shadows, and animated glass lighting.
+- Extended the treatment across Atlas, regions, dialogue, boss encounters, inventory, shop, Codex, Crucible, rewards, challenges, save screens, and event overlays.
+- Added animated glass sweeps, scanlines, glow pulses, floating surfaces, staggered entrances, and more energetic hover/press feedback.
+
+### Sound effect overdrive
+- Added new synthesized UI sounds: glass taps, hover ticks, selection, opening/closing, equipment, page changes, loot, quest cues, toggles, scrolling, and typing ticks.
+- Campaign pointer interactions, controls, text inputs, and scroll activity now trigger extra micro-interaction sounds. Existing sound settings still control the effects.
+- Existing original Campaign music and guide voices remain in place.
+
+### Campaign UI overhaul
+- Reworked the Atlas into a landscape dashboard with the map as the primary surface and services/navigation in a side rail on larger screens.
+- Reduced the Atlas map height and compressed top-level status/heading areas to reduce vertical scrolling.
+- Rebalanced Campaign location, inventory, shop, boss, dialogue, reward, and challenge surfaces toward a game HUD/card layout.
+- Replaced legacy warm parchment/light Campaign surfaces with a consistent dark glass palette. This explicitly targets the white-background bleed/flash bug.
+- Existing Campaign markup, buttons, action IDs, region data, progression, rewards, and save structures are retained; this pass changes presentation and adds UI audio behavior.
+
+### Compatibility and caveats
+- Continues from 1.3.2 EXPERIMENTS and retains the Typing Speed activity and separate `arc-typing-records-v1` records.
+- Existing Campaign progression/save keys and original Campaign music assets are retained.
+- Service-worker cache incremented to `arc-study-rpg-v38`.
+- Experimental UI changes may expose layout edge cases; test on both narrow mobile screens and larger displays.
+- New micro-SFX can be intentionally busy. The existing sound toggle/intensity control remains the master control.
+
+### Validation status
+- Static JavaScript syntax, HTML parsing, CSS balance, JSON manifest parsing, and ZIP integrity checks are performed for this build.
+- No live browser/device playthrough or Artemis verification has been performed.
+
+---
+
 # ARC Study 1.3.2 EXPERIMENTS — Liquid Glass Overdrive & Motion Excess
 
 **Branch status:** Experimental side branch; intentionally exploratory, not an official release.
