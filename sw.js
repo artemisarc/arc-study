@@ -1,5 +1,5 @@
-const CACHE='arc-study-rpg-exp-v38';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./audio/exploration-loop.mp3','./audio/battle-progression.mp3','./audio/battle-stage3-loop.mp3'];
+const CACHE='arc-study-rpg-exp-v39';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
